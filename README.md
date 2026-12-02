@@ -147,3 +147,9 @@ Fuentes técnicas: https://support.google.com/adsense/answer/16283098 y https://
 ## Catálogo público actualizado · 14 de noviembre de 2026
 
 ¿Dónde Quedó? disponible en Google Play. ¿Cuándo lo hice?, Mi jornada - extra y TecniRuta en prueba cerrada, confirmado por el propietario. ¿Cuánto Queda? se retira del catálogo público hasta definir el producto. Los iconos provienen de las entregas de cada proyecto Android; Mi Jornada utiliza la entrega 3D vigente.
+
+## FREDDTECH GAMES · 2 de diciembre de 2026
+
+- Sopa de Letras: Pasaporte (Word Search: Passport) se prepara para prueba cerrada; no hay descarga pública anunciada.
+- Sección destacada en Inicio y Aplicaciones, novedades, soporte y ficha en public/juegos/index.html. Resumen en inglés en public/en/index.html; las fichas detalladas previas permanecen en español. Icono original de native/icon.png del proyecto Android. La política bilingüe conserva su URL anterior.
+- Las páginas nuevas de juegos e inglés se mantienen como HTML estático. El generador conserva las secciones destacadas mediante add_games_sections(). No se cambian los anuncios existentes ni las cabeceras de seguridad. El contacto para testers es por correo hasta confirmar el enlace oficial de acceso.

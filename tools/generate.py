@@ -202,6 +202,7 @@ def support():
 def privacy():
     return section_hero('Privacidad y documentación','Información clara.<br><span class="text-blue">Confianza real.</span>','Cada aplicación contará con su documentación de privacidad individual, publicada solo cuando sus textos y enlaces oficiales estén confirmados.',[('Privacidad','privacidad/')]) + f'''<section class="section"><div class="container"><div class="section-head"><span class="eyebrow">Documentos por aplicación</span><h2>Privacidad de la web y las aplicaciones.</h2><p>Consulta cómo tratamos la información al visitar este sitio.</p>{link('Privacidad y cookies de la web','privacidad/web/','btn btn-primary','arrow-right')}</div>
       <div class="policy-grid"><article class="policy-card">{badge('Disponible en Google Play','blue')}<h3 class="space-top-17">¿Dónde Quedó?</h3><p>Área reservada para la política oficial de privacidad de «¿Dónde Quedó?». Este sitio no sustituye el documento legal publicado para la app.</p>{link('Ver apartado de privacidad','privacidad/donde-quedo/','btn btn-secondary','arrow-right')}</article>
+      <article class="policy-card"><span class="badge badge-blue"><span class="bullet"></span>FREDDTECH GAMES</span><h3 class="space-top-17">Sopa de Letras: Pasaporte / Word Search: Passport</h3><p>Política de privacidad del juego y solicitud de eliminación de cuenta, en español e inglés.</p><a href="{{{{ROOT}}}}privacidad/pasaporte-de-letras/" class="btn btn-secondary">Ver política de privacidad</a></article>
       </div>
       <div class="status-info page-bottom"><strong>Importante:</strong> las secciones informativas pendientes no constituyen una política de privacidad legal. Antes de publicar un documento definitivo, verifica su contenido y enlace oficial.</div>
     </div></section>'''
@@ -332,5 +333,27 @@ def main():
     html = '\n'.join(line.rstrip() for line in html.splitlines()) + '\n'
     (ROOT/'404.html').write_text(html,encoding='utf-8')
 
+def add_games_sections():
+    import re
+    for path, root in [('index.html','./'),('aplicaciones/index.html','../'),('novedades/index.html','../'),('soporte/index.html','../')]:
+        target = ROOT / path
+        html = target.read_text(encoding='utf-8')
+        game = "<section class=\"section games-section\" id=\"juegos\"><div class=\"container\"><div class=\"games-panel\"><div class=\"games-copy\"><span class=\"games-kicker\">FREDDTECH GAMES · NUEVO</span><h2>El mundo es tu tablero.</h2><p>Viaja por distintos países, encuentra palabras, descubre culturas y colecciona sellos en <strong>Sopa de Letras: Pasaporte</strong>.</p><span class=\"games-status\">Próximamente en prueba cerrada</span><div class=\"buttons\"><a class=\"btn games-button\" href=\"./juegos/\">Descubre el juego</a><a class=\"btn games-outline\" href=\"mailto:freddtech26@gmail.com?subject=Prueba%20cerrada%20Pasaporte\">Consultar sobre la prueba</a></div></div><img class=\"games-icon\" src=\"./assets/img/pasaporte-icon.png\" width=\"512\" height=\"512\" loading=\"lazy\" alt=\"Icono oficial de Sopa de Letras: Pasaporte\"></div></div></section>".replace('./', root)
+        announcement = "<article class=\"news-card\"><span class=\"kicker\">FREDDTECH GAMES · Próxima prueba cerrada · 2 dic. 2026</span><h3>Sopa de Letras: Pasaporte</h3><p>Una aventura de palabras por el mundo. Prepárate para explorar países y coleccionar sellos. La descarga pública todavía no está disponible.</p><a class=\"btn btn-secondary\" href=\"./juegos/\">Conocer el juego</a></article>".replace('./', root)
+        nav_start = '<a class="nav-link " href="' + root + 'nosotros/"'
+        html = html.replace(nav_start, '<a class="nav-link" href="' + root + 'juegos/">Juegos</a>' + nav_start, 1)
+        html = html.replace('</nav>', '<a class="nav-link language-link" href="' + root + 'en/" lang="en" hreflang="en">EN</a></nav>', 1)
+        if path == 'index.html':
+            html = html.replace('<div class="trust-strip">', game + '<div class="trust-strip">', 1)
+            html = html.replace('<div class="news-list">', '<div class="news-list">' + announcement, 1)
+        elif path == 'aplicaciones/index.html':
+            html = html.replace('</main>', game + '</main>', 1)
+        elif path == 'novedades/index.html':
+            html = html.replace('<div class="news-list">', '<div class="news-list">' + announcement, 1)
+        else:
+            html = html.replace('<div class="faq-grid">', '<div class="faq-grid">' + "<details class=\"faq-item\"><summary>¿Cómo puedo participar en la prueba de Sopa de Letras: Pasaporte?</summary><p>El juego se prepara para entrar en prueba cerrada. Consulta la disponibilidad y los requisitos por <a href=\"mailto:freddtech26@gmail.com?subject=Prueba%20cerrada%20Pasaporte\">correo de soporte</a>. El acceso depende de la autorización de Google Play y del equipo.</p></details>", 1)
+        target.write_text(html, encoding='utf-8')
+
 if __name__=='__main__':
     main()
+    add_games_sections()
