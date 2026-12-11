@@ -5,9 +5,9 @@
   const pathname = (p) => p.replace(/\/index\.html$/i, "/").replace(/\/+$/, "/");
   const isGames = pathname(location.pathname) === "/juegos/";
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  const KEY = "freddtech-portal-v1";
-  const EXIT_MS = 820;
-  const ARRIVE_MS = 650;
+  const KEY = "freddtech-portal-v2";
+  const EXIT_MS = 2200;
+  const ARRIVE_MS = 1300;
   let active = false, frame = 0, overlay = null;
   const storage = {
     set(value) { try { sessionStorage.setItem(KEY, JSON.stringify(value)); } catch (_) {} },
@@ -46,20 +46,20 @@
     bloom.addColorStop(.36, "rgba(29,80,157,.24)");
     bloom.addColorStop(1, "rgba(5,13,27,0)");
     c.fillStyle = bloom; c.fillRect(0, 0, width, height);
-    const rings = 11;
+    const rings = 16;
     for (let i=0; i<rings; i++) {
       const depth = (i + 0.35) / rings;
-      const radius = unit * (.06 + depth * .64) * (1 + zoom * 2.65);
+      const radius = unit * (.04 + depth * .60) * (1 + zoom * 3.7);
       c.beginPath();
-      c.ellipse(cx, cy, radius, radius * (.76 + .12 * Math.sin(i)), zoom * .75 + i * .18, 0, Math.PI * 2);
-      const alpha = Math.max(.06, .53 - depth * .33);
+      c.ellipse(cx, cy, radius, radius * (.76 + .12 * Math.sin(i)), zoom * 2.1 + i * .18, 0, Math.PI * 2);
+      const alpha = Math.max(.12, .76 - depth * .42);
       c.strokeStyle = i % 4 === 0 ? `rgba(255,209,126,${alpha})` : `rgba(91,235,235,${alpha})`;
       c.lineWidth = (1.3 + zoom * 2.2) * ratio;
       c.stroke();
     }
-    for (let i=0; i<52; i++) {
+    for (let i=0; i<72; i++) {
       const angle = i * 2.39996 + zoom * 2.3;
-      const spread = unit * (.06 + ((i * 19) % 53) / 53 * .64) * (1 + zoom * 2.25);
+      const spread = unit * (.04 + ((i * 19) % 73) / 73 * .59) * (1 + zoom * 3.1);
       const x = cx + Math.cos(angle) * spread, y = cy + Math.sin(angle) * spread * .76;
       const size = Math.max(.7, (i % 3 + 1) * ratio * (1 + zoom * .7));
       c.beginPath(); c.arc(x, y, size, 0, 2*Math.PI);
@@ -87,7 +87,7 @@
       if (start === null) start = now;
       const p = Math.min(1, (now - start)/duration);
       draw(canvas, p, direction);
-      overlay.style.opacity = direction === "exit" ? String(Math.min(1, p * 4)) : String(Math.min(1, (1-p) * 3));
+      overlay.style.opacity = direction === "exit" ? String(Math.min(1, p * 9)) : String(Math.min(1, (1-p) * 5));
       if (p < 1) frame = requestAnimationFrame(paint);
       else {
         if (direction === "arrive") cleanup();
