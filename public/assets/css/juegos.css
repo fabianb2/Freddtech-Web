@@ -240,3 +240,7 @@ p {color:var(--sub)}
 .gallery-item.shot-unavailable>button{cursor:default}
 .gallery-item.shot-unavailable .gallery-frame{min-height:390px}
 @media(max-width:540px){.gallery-item.shot-unavailable .gallery-frame{min-height:350px}}
+
+/* Las flechas son necesarias solo cuando las tarjetas no caben. */
+.featured-controls .carousel-controls{display:none}
+@media(max-width:800px){.featured-controls .carousel-controls{display:flex}}
