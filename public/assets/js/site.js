@@ -33,7 +33,7 @@
 /* Carga opcional de la transición dimensional (solo para visitar /juegos/ y volver). */
 (() => {
   const script = document.createElement('script');
-  script.src = new URL('portal.js', document.currentScript?.src || location.href).href;
+  script.src = new URL('portal.js?v=portal-2', document.currentScript?.src || location.href).href;
   script.defer = true;
   document.head.appendChild(script);
 })();
