@@ -6,8 +6,8 @@
   const isGames = pathname(location.pathname) === "/juegos/";
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const KEY = "freddtech-portal-v2";
-  const EXIT_MS = 2200;
-  const ARRIVE_MS = 1300;
+  const EXIT_MS = 1050;
+  const ARRIVE_MS = 650;
   let active = false, frame = 0, overlay = null;
   const storage = {
     set(value) { try { sessionStorage.setItem(KEY, JSON.stringify(value)); } catch (_) {} },
