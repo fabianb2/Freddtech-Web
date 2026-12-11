@@ -29,3 +29,11 @@
   const year = document.querySelector('[data-year]');
   if (year) year.textContent = String(new Date().getFullYear());
 })();
+
+/* Carga opcional de la transición dimensional (solo para visitar /juegos/ y volver). */
+(() => {
+  const script = document.createElement('script');
+  script.src = new URL('portal.js', document.currentScript?.src || location.href).href;
+  script.defer = true;
+  document.head.appendChild(script);
+})();
