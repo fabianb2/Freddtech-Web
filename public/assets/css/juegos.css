@@ -291,3 +291,25 @@ p {color:var(--sub)}
   .gallery-track[data-shot-track]{--shot-width: min(72%,260px);}
   .gallery-title-row .gallery-nav{margin:20px auto 0;}
 }
+
+/* Icono oficial de ReLight, sin alterar las otras portadas. */
+.relight-art .relight-official-logo{
+  width:clamp(132px,40%,186px);
+  height:auto;
+  aspect-ratio:1;
+  position:relative;
+  z-index:1;
+  object-fit:contain;
+  border-radius:23%;
+  box-shadow:0 22px 42px rgba(0,0,0,.32);
+}
+.game-detail-art.relight-brand-art .relight-detail-logo{
+  display:block;
+  width:clamp(145px,52%,225px);
+  height:auto;
+  aspect-ratio:1;
+  border-radius:23%;
+  object-fit:contain;
+  position:relative;
+  z-index:1;
+}
