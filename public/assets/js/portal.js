@@ -3,7 +3,7 @@
 (() => {
   "use strict";
   const pathname = (p) => p.replace(/\/index\.html$/i, "/").replace(/\/+$/, "/");
-  const isGames = pathname(location.pathname) === "/juegos/";
+  const isGames = pathname(location.pathname).startsWith("/juegos/");
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const KEY = "freddtech-portal-v2";
   const EXIT_MS = 1050;
