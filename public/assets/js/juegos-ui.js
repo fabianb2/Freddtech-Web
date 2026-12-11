@@ -12,16 +12,40 @@
   document.querySelectorAll('[data-shot-track]').forEach(track => {
     const buttons = [...track.querySelectorAll('button[data-image-src]')];
     const live = document.querySelector('[data-slide-count]');
-    const advance = (delta) => track.scrollBy({left:delta * ((buttons[0]?.getBoundingClientRect().width || 205) + 16),behavior:motion()});
-    document.querySelector('[data-shots-prev]')?.addEventListener('click',()=>advance(-1));
-    document.querySelector('[data-shots-next]')?.addEventListener('click',()=>advance(1));
-    if (live && 'IntersectionObserver' in window) {
-      const io = new IntersectionObserver(entries => {
-        const visible = entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio);
-        if (visible.length) live.textContent = String(buttons.indexOf(visible[0].target) + 1).padStart(2,'0') + ' / ' + String(buttons.length).padStart(2,'0');
-      },{root:track,threshold:[.3,.6,.85]});
-      buttons.forEach(b=>io.observe(b));
-    }
+    // Centrar la captura activa, también al navegar con flechas.
+    let currentSlide = 0;
+    const centered = () => {
+      const middle = track.getBoundingClientRect().left + track.clientWidth / 2;
+      let nearest = 0, distance = Infinity;
+      buttons.forEach((button, i) => {
+        const rect = button.getBoundingClientRect();
+        const diff = Math.abs(rect.left + rect.width / 2 - middle);
+        if (diff < distance) { nearest = i; distance = diff; }
+      });
+      return nearest;
+    };
+    const updateCount = () => {
+      currentSlide = centered();
+      if (live) live.textContent = String(currentSlide + 1).padStart(2, '0') + ' / ' + String(buttons.length).padStart(2, '0');
+    };
+    const goTo = (index) => {
+      if (!buttons.length) return;
+      currentSlide = Math.max(0, Math.min(index, buttons.length - 1));
+      const button = buttons[currentSlide];
+      const target = track.scrollLeft + button.getBoundingClientRect().left +
+        button.getBoundingClientRect().width / 2 -
+        track.getBoundingClientRect().left - track.clientWidth / 2;
+      track.scrollTo({left:target, behavior:motion()});
+      if (live) live.textContent = String(currentSlide + 1).padStart(2, '0') + ' / ' + String(buttons.length).padStart(2, '0');
+    };
+    document.querySelector('[data-shots-prev]')?.addEventListener('click', () => goTo(centered() - 1));
+    document.querySelector('[data-shots-next]')?.addEventListener('click', () => goTo(centered() + 1));
+    let scrollFrame = 0;
+    track.addEventListener('scroll', () => {
+      if (scrollFrame) return;
+      scrollFrame = requestAnimationFrame(() => {scrollFrame = 0; updateCount();});
+    }, {passive:true});
+    updateCount();
     const dialog=document.querySelector('[data-shot-dialog]');
     if (!dialog || !dialog.showModal) return;
     const big=dialog.querySelector('img'),caption=dialog.querySelector('[data-shot-label]');
