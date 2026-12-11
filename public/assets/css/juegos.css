@@ -171,3 +171,76 @@ p {color:var(--sub)}
   text-transform:uppercase; letter-spacing:.24em; text-shadow:0 0 18px rgba(75,242,222,.50);
 }
 @media(prefers-reduced-motion:reduce) { .ft-wormhole{display:none !important} }
+
+/* FREDDTECH JUEGOS · Experiencia interactiva sin autoplay. */
+.featured-controls{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 18px}
+.featured-hint{font-size:.82rem;font-weight:750;color:#c2dce9}
+.carousel-controls{display:flex;gap:9px}
+.carousel-controls button,.gallery-nav button,.modal-nav button{cursor:pointer;border:1px solid rgba(135,222,221,.34);background:#193b50;color:#dcfcf5;border-radius:13px;min-width:44px;min-height:44px;font-size:1.7rem;line-height:1;transition:background .18s}
+.carousel-controls button:hover,.gallery-nav button:hover,.modal-nav button:hover{background:#28637b}
+.games-slider{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:4px;overscroll-behavior-x:contain;padding:6px 4px 17px;scrollbar-width:thin;scrollbar-color:#387a89 #0a1b2a}
+.games-slider .game-card{flex:0 0 calc((100% - 24px)/2);min-width:0;scroll-snap-align:start}
+.games-slider .game-card:hover{transform:translateY(-3px)}
+.game-art img,.game-art svg{transition:transform .35s ease}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.game-card:hover .game-art img,.game-card:hover .game-art svg{transform:scale(1.055)}}
+.games-page-main{background:var(--night)}
+.game-detail-hero{padding:72px 0 77px;background:radial-gradient(circle at 85% 20%,rgba(23,123,137,.25),transparent 47%),linear-gradient(135deg,#0b1f32,#0d293d);border-bottom:1px solid var(--line)}
+.detail-grid{display:grid;grid-template-columns:1fr .75fr;gap:50px;align-items:center}
+.detail-back{display:inline-flex;gap:8px;font-size:.83rem;color:#a5eddf;font-weight:750;margin-bottom:24px}
+.game-detail-hero h1{font-size:clamp(3rem,6vw,5.15rem);margin:16px 0 18px}
+.game-detail-hero p{font-size:1.04rem;max-width:620px;line-height:1.75}
+.game-detail-art{min-height:290px;border:1px solid rgba(121,226,209,.22);background:radial-gradient(circle,#204960,#0b1c30);border-radius:30px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.game-detail-art.passport{background:radial-gradient(circle,#dfc298,#5c6172)}
+.game-detail-art img{width:180px;height:180px;object-fit:contain;border-radius:24px;box-shadow:0 22px 40px rgba(0,0,0,.22)}
+.game-detail-art svg{width:220px;max-width:80%;height:auto;filter:drop-shadow(0 12px 20px #091a2c)}
+.detail-tags{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 25px}
+.detail-tags span{padding:7px 11px;border:1px solid var(--line);border-radius:10px;color:#cee4ed;font-size:.81rem;font-weight:720}
+.detail-gallery{padding:80px 0 86px}
+.gallery-title-row{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:25px}
+.gallery-title-row h2{font-size:clamp(2.1rem,4.2vw,3.65rem);margin:12px 0}
+.gallery-title-row p{margin:0;max-width:600px}
+.gallery-nav{display:flex;align-items:center;gap:9px}
+.gallery-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:5px;overscroll-behavior-x:contain;padding:10px 4px 25px;scrollbar-width:thin;scrollbar-color:#387c8a #0a1b2a}
+.gallery-item{flex:0 0 225px;scroll-snap-align:start;min-width:0}
+.gallery-item>button{display:block;width:100%;padding:0;background:none;color:inherit;border:0;text-align:left;cursor:zoom-in}
+.gallery-frame{display:block;background:#102e42;border:1px solid rgba(149,221,237,.26);border-radius:24px;padding:7px;overflow:hidden;min-height:200px;position:relative}
+.gallery-frame img{display:block;width:100%;height:auto;aspect-ratio:640/1387;object-fit:cover;border-radius:18px}
+.shot-placeholder{display:grid;place-items:center;position:absolute;inset:7px;border-radius:18px;padding:16px;background:linear-gradient(140deg,#133950,#13253e);color:#acd5e4;text-align:center;font-size:.82rem;font-weight:750}
+.shot-placeholder[hidden]{display:none}
+.gallery-item strong{display:block;margin:14px 0 6px;font-size:.97rem;color:#fff}
+.gallery-item small{color:#b0cbd6;font-size:.81rem;line-height:1.5;display:block}
+.gallery-note{color:#a9c4d4;font-size:.78rem;margin:16px 0 0}
+.game-detail-features{padding:82px 0;background:#102739;border-top:1px solid var(--line)}
+.game-detail-features h2{font-size:clamp(2.1rem,4.5vw,3.5rem);margin:12px 0 28px}
+.feature-grid-games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.feature-games{border:1px solid var(--line);background:#173347;border-radius:21px;padding:24px}
+.feature-games .feature-glyph{color:var(--aqua);font-size:1.7rem;display:block;margin-bottom:18px}
+.feature-games h3{font-size:1.15rem;margin:0 0 9px}
+.feature-games p{font-size:.88rem;margin:0}
+.detail-contact{padding:70px 0;background:#0a1a2a}
+.detail-contact .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px}
+.detail-contact h2{font-size:clamp(1.8rem,3.2vw,2.7rem);margin:0 0 12px}
+.detail-contact p{margin:0}
+.shot-modal{border:1px solid #52899d;border-radius:23px;padding:20px;max-width:min(650px,94vw);width:min(560px,94vw);max-height:94vh;background:#081625;color:#fff;box-shadow:0 30px 100px #000a}
+.shot-modal::backdrop{background:rgba(0,5,14,.9)}
+.shot-modal img{max-height:calc(94vh - 125px);width:auto;max-width:100%;margin:auto;object-fit:contain;border-radius:14px}
+.modal-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px}
+.modal-nav{display:flex;gap:8px}
+.modal-close{border:1px solid #739caa;border-radius:9px;background:#19364b;color:#fff;padding:8px 13px;font-weight:750;cursor:pointer}
+.detail-empty-image{border:1px dashed #436b7d;border-radius:24px;min-height:210px;display:grid;place-items:center;text-align:center;color:#a9cbdb;background:#112c3e;padding:26px}
+.reveal{opacity:1}
+@media(prefers-reduced-motion:no-preference){.reveal{opacity:0;transform:translateY(17px);transition:opacity .55s ease,transform .55s ease}.reveal.is-visible{opacity:1;transform:translateY(0)}}
+@media(max-width:800px){.games-slider .game-card{flex-basis:78%;min-width:245px}.detail-grid{grid-template-columns:1fr;gap:25px}.game-detail-hero{padding:50px 0}.game-detail-art{min-height:220px}.feature-grid-games{grid-template-columns:1fr 1fr}.detail-contact .wrap{display:block}.detail-contact .game-btn{margin-top:22px}}
+@media(max-width:540px){.games-slider .game-card{flex-basis:min(90%,350px)}.featured-controls{margin-top:8px}.detail-gallery{padding:60px 0}.gallery-item{flex-basis:210px}.feature-grid-games{grid-template-columns:1fr}.gallery-title-row{display:block}.gallery-nav{margin-top:16px}.game-detail-art{min-height:210px}}
+@media(prefers-reduced-motion:reduce){.game-art img,.game-art svg,.games-slider .game-card{transition:none!important}.games-slider,.gallery-track{scroll-behavior:auto}}
+
+/* Enlaces legales visibles en las fichas y estados de imágenes. */
+.detail-policy-link{margin-top:12px}
+.detail-policy-link .secondary-link{font-size:.83rem}
+.gallery-item.shot-unavailable>button{cursor:default}
+.gallery-item.shot-unavailable .gallery-frame{min-height:390px}
+@media(max-width:540px){.gallery-item.shot-unavailable .gallery-frame{min-height:350px}}
+
+/* Las flechas son necesarias solo cuando las tarjetas no caben. */
+.featured-controls .carousel-controls{display:none}
+@media(max-width:800px){.featured-controls .carousel-controls{display:flex}}
