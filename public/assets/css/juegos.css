@@ -233,3 +233,10 @@ p {color:var(--sub)}
 @media(max-width:800px){.games-slider .game-card{flex-basis:78%;min-width:245px}.detail-grid{grid-template-columns:1fr;gap:25px}.game-detail-hero{padding:50px 0}.game-detail-art{min-height:220px}.feature-grid-games{grid-template-columns:1fr 1fr}.detail-contact .wrap{display:block}.detail-contact .game-btn{margin-top:22px}}
 @media(max-width:540px){.games-slider .game-card{flex-basis:min(90%,350px)}.featured-controls{margin-top:8px}.detail-gallery{padding:60px 0}.gallery-item{flex-basis:210px}.feature-grid-games{grid-template-columns:1fr}.gallery-title-row{display:block}.gallery-nav{margin-top:16px}.game-detail-art{min-height:210px}}
 @media(prefers-reduced-motion:reduce){.game-art img,.game-art svg,.games-slider .game-card{transition:none!important}.games-slider,.gallery-track{scroll-behavior:auto}}
+
+/* Enlaces legales visibles en las fichas y estados de imágenes. */
+.detail-policy-link{margin-top:12px}
+.detail-policy-link .secondary-link{font-size:.83rem}
+.gallery-item.shot-unavailable>button{cursor:default}
+.gallery-item.shot-unavailable .gallery-frame{min-height:390px}
+@media(max-width:540px){.gallery-item.shot-unavailable .gallery-frame{min-height:350px}}
