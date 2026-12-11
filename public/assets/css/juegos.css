@@ -244,3 +244,50 @@ p {color:var(--sub)}
 /* Las flechas son necesarias solo cuando las tarjetas no caben. */
 .featured-controls .carousel-controls{display:none}
 @media(max-width:800px){.featured-controls .carousel-controls{display:flex}}
+
+/* Galería ReLight v3: una captura centrada en cada posición del carrusel. */
+.gallery-track[data-shot-track]{
+  --shot-width:clamp(192px,68%,260px);
+  display:flex;
+  gap:16px;
+  width:100%;
+  min-width:0;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scroll-padding-inline:calc((100% - var(--shot-width))/2);
+  padding:12px calc((100% - var(--shot-width))/2) 26px;
+  box-sizing:border-box;
+  overscroll-behavior-x:contain;
+  scrollbar-width:none;
+}
+.gallery-track[data-shot-track]::-webkit-scrollbar{display:none}
+.gallery-track[data-shot-track] .gallery-item{
+  flex:0 0 var(--shot-width);
+  scroll-snap-align:center;
+  scroll-snap-stop:always;
+  min-width:0;
+}
+.gallery-track[data-shot-track] .gallery-frame{
+  width:100%;
+  margin-inline:auto;
+}
+.gallery-track[data-shot-track] .gallery-item figcaption{
+  text-align:center;
+  max-width:100%;
+}
+.gallery-track[data-shot-track] .gallery-item small{
+  max-width:29ch;
+  margin-inline:auto;
+}
+.gallery-title-row .gallery-nav{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  flex-shrink:0;
+}
+.gallery-title-row [data-slide-count]{font-variant-numeric:tabular-nums;font-weight:800;min-width:64px;text-align:center}
+@media(max-width:540px){
+  .gallery-track[data-shot-track]{--shot-width: min(72%,260px);}
+  .gallery-title-row .gallery-nav{margin:20px auto 0;}
+}
