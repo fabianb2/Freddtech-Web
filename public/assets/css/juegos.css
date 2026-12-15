@@ -313,3 +313,7 @@ p {color:var(--sub)}
   position:relative;
   z-index:1;
 }
+
+/* Portal · logotipo auténtico de ReLight en la cabecera, no una ilustración temporal. */
+.showcase-relight .showcase-relight-logo{width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:25px}
+.showcase-relight{overflow:visible}
