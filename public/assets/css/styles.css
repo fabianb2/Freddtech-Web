@@ -79,3 +79,51 @@
 .site-footer .footer-grid{grid-template-columns:minmax(190px,1.4fr) repeat(4,minmax(0,1fr));column-gap:clamp(18px,3vw,42px);row-gap:30px}
 @media(max-width:1040px){.site-footer .footer-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.site-footer .footer-main{grid-column:1/-1}}
 @media(max-width:720px){.site-footer .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;row-gap:26px}.site-footer .footer-main{grid-column:1/-1}.site-footer .footer-col{min-width:0}.site-footer .footer-col a{overflow-wrap:anywhere}}
+
+/* FREDDTECH APPS — catálogo editorial, con las descargas como prioridad. */
+.apps-curated-page{background:#f9fafc}
+.apps-page-intro{padding:38px 0 30px;background:linear-gradient(180deg,#f9f6f1,#f9fafc)}
+.apps-page-intro .breadcrumb{margin-bottom:22px}
+.apps-page-intro h1{max-width:850px;font-size:clamp(2.2rem,4.6vw,3.8rem);letter-spacing:-.045em;line-height:1.14;margin:12px 0}
+.apps-page-intro p{font-size:1.06rem;color:var(--muted);margin:0;max-width:670px}
+.apps-available{padding:26px 0 64px}
+.apps-section-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:26px}
+.apps-section-heading h2{font-size:clamp(1.6rem,3vw,2.35rem);line-height:1.15;letter-spacing:-.03em;margin:7px 0 8px}
+.apps-section-heading p{margin:0;color:var(--muted);font-size:.96rem}
+.apps-section-kicker{display:inline-flex;align-items:center;gap:9px;font-size:.72rem;font-weight:850;letter-spacing:.12em;color:#38637b}
+.product-dot{width:8px;height:8px;display:inline-block;flex:none;border-radius:50%;background:#26a676;box-shadow:0 0 0 4px rgba(38,166,118,.12)}
+.apps-featured-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.product-feature-card{min-width:0;border:1px solid #e0e6ee;background:white;border-radius:25px;box-shadow:0 12px 35px rgba(33,54,84,.055);overflow:hidden;display:flex;flex-direction:column}
+.product-feature-art{position:relative;height:226px;overflow:hidden;background:radial-gradient(circle at 76% 40%,#eaf2ff 0,#f0f6ff 43%,#e7f2ed 100%)}
+.product-feature-icon{position:absolute;width:110px;height:110px;object-fit:contain;left:9%;top:50%;transform:translateY(-50%);border-radius:24%;box-shadow:0 12px 26px #15283d25;z-index:1}
+.product-feature-shot{position:absolute;width:152px;height:275px;object-fit:contain;right:12%;top:19px;filter:drop-shadow(6px 13px 14px rgba(18,38,58,.18))}
+.product-feature-info{padding:25px 28px 28px;display:flex;flex-direction:column;flex:1}
+.product-availability{display:inline-flex;align-items:center;gap:10px;color:#166a4b;font-weight:800;font-size:.72rem;letter-spacing:.01em}
+.product-feature-info h3{font-size:clamp(1.45rem,2.5vw,1.95rem);margin:10px 0 9px;letter-spacing:-.03em;line-height:1.22;color:var(--ink)}
+.product-feature-info p{color:var(--muted);font-size:.92rem;line-height:1.65;margin:0 0 20px}
+.product-feature-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:auto}
+.product-feature-actions .btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:.86rem;padding:11px 17px;line-height:1.2}
+.product-feature-actions .btn .icon{width:16px;height:16px}
+.product-detail-link{color:#2e5fb2;font-weight:750;font-size:.87rem;padding:9px 4px;text-decoration:underline;text-underline-offset:4px}
+.apps-upcoming{padding:52px 0 70px;background:#f1f4f8}
+.apps-upcoming-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.product-upcoming-card{min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:24px;border:1px solid #e2e8ee;border-radius:21px;background:#fff}
+.product-upcoming-card img{width:64px;height:64px;object-fit:contain;border-radius:17px}
+.product-upcoming-card h3{margin:17px 0 8px;font-size:1.12rem;letter-spacing:-.015em;line-height:1.3}
+.product-upcoming-card p{color:var(--muted);font-size:.85rem;line-height:1.5;margin:0 0 16px;flex:1}
+.product-upcoming-card a{font-size:.87rem;font-weight:800;color:var(--blue-dark);display:inline-flex;gap:7px;align-items:center}
+.product-upcoming-card a:hover,.product-detail-link:hover{text-decoration:underline}
+.apps-games-promo{padding:31px 0 48px;background:#f9fafc}
+.apps-games-inner{background:#eaf0fb;border:1px solid #dce5f3;padding:17px 24px;border-radius:18px;display:flex;align-items:center;gap:20px}
+.apps-games-pictograms{display:flex;align-items:center;gap:0;flex-shrink:0}
+.apps-games-pictograms img{width:42px;height:42px;border:2px solid #eaf0fb;border-radius:12px;object-fit:contain}
+.apps-games-pictograms img+img{margin-left:-8px}
+.apps-games-copy{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.apps-games-copy strong{font-size:1rem;line-height:1.25}
+.apps-games-copy span{color:#536880;font-size:.84rem}
+.apps-games-link{white-space:nowrap;background:#fff;border:1px solid #c8d7ef;color:var(--blue-dark);border-radius:11px;padding:11px 15px;font-weight:800;font-size:.84rem}
+.apps-games-link:hover{background:#e0eaff}
+@media(max-width:900px){.product-feature-art{height:195px}.product-feature-icon{left:7%;width:92px;height:92px}.product-feature-shot{right:5%;width:132px;height:240px}.product-feature-info{padding:22px}}
+@media(max-width:700px){.apps-page-intro{padding:28px 0 23px}.apps-available{padding:22px 0 44px}.apps-featured-grid{grid-template-columns:1fr;gap:18px}.product-feature-card{max-width:580px;width:100%;margin:auto}.product-feature-art{height:205px}.product-feature-icon{left:15%;width:105px;height:105px}.product-feature-shot{right:16%;width:145px;height:265px}.apps-upcoming{padding:38px 0 50px}.apps-upcoming-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.apps-games-inner{padding:17px;gap:13px;flex-wrap:wrap}.apps-games-link{margin-left:auto}}
+@media(max-width:480px){.apps-section-heading{margin-bottom:19px}.apps-upcoming-grid{grid-template-columns:1fr}.product-upcoming-card{display:grid;grid-template-columns:56px 1fr;gap:4px 14px;padding:18px}.product-upcoming-card img{grid-row:1/4;width:54px;height:54px}.product-upcoming-card h3{margin:0;font-size:1rem}.product-upcoming-card p{margin:0 0 3px}.product-upcoming-card a{margin-top:2px}.product-feature-art{height:185px}.product-feature-icon{left:12%;width:88px;height:88px}.product-feature-shot{right:12%;width:130px;height:245px;top:6px}.product-feature-actions .btn{width:100%}.product-detail-link{width:100%;text-align:center}.apps-games-copy{flex-basis:calc(100% - 105px)}.apps-games-link{margin:0;width:100%;text-align:center}}
+@media(prefers-reduced-motion:reduce){.product-feature-card,.product-upcoming-card,.apps-games-link{transition:none}}
