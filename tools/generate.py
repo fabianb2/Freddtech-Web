@@ -121,19 +121,14 @@ def home():
       <p class="hero-description">Desarrollamos herramientas sencillas e intuitivas para resolver problemas reales de la vida cotidiana. Menos complicaciones, más tiempo para ti.</p>
       <div class="buttons">{link('Explorar aplicaciones','aplicaciones/','btn btn-primary','arrow-right')}{link('Conoce FREDDTECH','nosotros/','btn btn-secondary')}</div>
       <div class="hero-meta"><span>{ic('check')} Diseño intuitivo</span><span>{ic('check')} Soluciones prácticas</span><span>{ic('check')} Tecnología accesible</span></div>
-    </div><div class="hero-art" aria-label="Ilustración conceptual de la experiencia de una app de organización">
-      <div class="art-halo"></div><div class="phone-shell" aria-hidden="true"><div class="phone-top"></div><div class="phone-screen">
-      <div class="phone-text-sm">ORGANIZA TU DÍA</div><div class="phone-title">Todo en su lugar.</div>
-      <div class="screen-search">{ic('search')} Encuentra lo que necesitas</div>
-      <p class="screen-list-title">Tus espacios</p>
-      <div class="screen-item"><span class="screen-symbol">{ic('box')}</span><span class="screen-lines"><span class="screen-line"></span><span class="screen-line short"></span></span></div>
-      <div class="screen-item"><span class="screen-symbol peach">{ic('layers')}</span><span class="screen-lines"><span class="screen-line"></span><span class="screen-line short"></span></span></div>
-      <div class="screen-item"><span class="screen-symbol">{ic('check')}</span><span class="screen-lines"><span class="screen-line"></span><span class="screen-line short"></span></span></div>
-      </div><div class="phone-footer"><span></span><span></span><span></span></div></div>
-      <div class="float-note note-one" aria-hidden="true"><span class="note-symbol">{ic('spark')}</span><span><strong>Menos estrés</strong><small>Todo más sencillo</small></span></div>
-      <div class="float-note note-two" aria-hidden="true"><span class="note-symbol">{ic('check')}</span><span><strong>Más tranquilidad</strong><small>Pequeñas soluciones</small></span></div>
-      <div class="art-disclaimer">Representación visual conceptual · No es una captura real</div>
-    </div></div></section>
+    </div><div class="hero-art hero-real-preview" aria-label="Vista previa de la aplicación ¿Dónde Quedó?">
+      <div class="art-halo"></div>
+      <a class="hero-preview-link" href="{{{{ROOT}}}}aplicaciones/donde-quedo/#capturas" aria-label="Ver capturas de la aplicación ¿Dónde Quedó?">
+        <img class="hero-preview-image" src="{{{{ASSET}}}}assets/img/screenshots/box/1.webp" width="900" height="1600" alt="Imagen de presentación de la interfaz de ¿Dónde Quedó?" loading="eager" decoding="async">
+      </a>
+      <div class="float-note note-one" aria-hidden="true"><span class="note-symbol">{ic('spark')}</span><span class="note-words"><strong>Menos estrés</strong><small>Todo más sencillo</small></span></div>
+      <div class="float-note note-two" aria-hidden="true"><span class="note-symbol">{ic('check')}</span><span class="note-words"><strong>Más tranquilidad</strong><small>Pequeñas soluciones</small></span></div>
+      <a class="hero-preview-caption" href="{{{{ROOT}}}}aplicaciones/donde-quedo/#capturas">Ver capturas de ¿Dónde Quedó?</a></div></div></section>
     <div class="trust-strip"><div class="container trust-grid"><span class="trust-lead">Así entendemos la tecnología</span>
        <span class="trust-item">{ic('bolt')} Simple de usar</span><span class="trust-item">{ic('heart')} Pensada para personas</span><span class="trust-item">{ic('shield')} Privacidad consciente</span>
     </div></div>
@@ -340,7 +335,17 @@ def add_games_sections():
     for path, root in [('index.html','./'),('aplicaciones/index.html','../'),('novedades/index.html','../'),('soporte/index.html','../')]:
         target = ROOT / path
         html = target.read_text(encoding='utf-8')
-        game = "<section class=\"section games-section\" id=\"juegos\"><div class=\"container\"><div class=\"games-panel\"><div class=\"games-copy\"><span class=\"games-kicker\">FREDDTECH JUEGOS · CATÁLOGO</span><h2>Un universo para jugar.</h2><p>Descubre juegos para explorar y resolver desafíos: <strong>Sopa de Letras: Pasaporte</strong> y <strong>ReLight</strong>.</p><span class=\"games-status\">En desarrollo y pruebas</span><div class=\"buttons\"><a class=\"btn games-button\" href=\"./juegos/\">Explorar juegos</a><a class=\"btn games-outline\" href=\"mailto:freddtech26@gmail.com?subject=Prueba%20cerrada%20Pasaporte\">Contactar al equipo</a></div></div><img class=\"games-icon\" src=\"./assets/img/pasaporte-icon.png\" width=\"512\" height=\"512\" loading=\"lazy\" alt=\"Icono oficial de Sopa de Letras: Pasaporte\"></div></div></section>".replace('./', root)
+        game = ('<section class="section games-section" id="juegos"><div class="container"><div class="games-panel">'
+                '<div class="games-copy"><span class="games-kicker">FREDDTECH JUEGOS · UNIVERSO DE JUEGOS</span>'
+                '<h2>Dos mundos. Nuevas aventuras.</h2><p>Explora culturas y palabras en <strong>Sopa de Letras: Pasaporte</strong>'
+                ' y conecta circuitos para devolver la energía en <strong>ReLight</strong>.</p>'
+                '<span class="games-status">Juegos en desarrollo y pruebas</span><div class="buttons">'
+                '<a class="btn games-button" href="./juegos/">Entrar a FREDDTECH JUEGOS</a>'
+                '<a class="btn games-outline" href="./juegos/relight/">Conocer ReLight</a></div></div>'
+                '<div class="games-feature-icons"><a href="./juegos/pasaporte/" aria-label="Conocer Sopa de Letras: Pasaporte">'
+                '<img src="./assets/img/pasaporte-icon.png" width="512" height="512" alt="Icono oficial de Sopa de Letras: Pasaporte" loading="lazy"><span>Pasaporte</span></a>'
+                '<a href="./juegos/relight/" aria-label="Conocer ReLight"><img src="./assets/img/relight/ReLight-icon-Google-Play-512.png" width="512" height="512" alt="Icono oficial de ReLight" loading="lazy"><span>ReLight</span></a></div>'
+                '</div></div></section>').replace('./', root)
         announcement = "<article class=\"news-card\"><span class=\"kicker\">FREDDTECH JUEGOS · DESCUBRE NUESTROS JUEGOS</span><h3>Sopa de Letras: Pasaporte</h3><p>Una aventura de palabras por el mundo. Prepárate para explorar países y coleccionar sellos. La descarga pública todavía no está disponible.</p><a class=\"btn btn-secondary\" href=\"./juegos/\">Conocer nuestros juegos</a></article>".replace('./', root)
         nav_start = '<a class="nav-link " href="' + root + 'nosotros/"'
         html = html.replace(nav_start, '<a class="nav-link" href="' + root + 'juegos/">Juegos</a>' + nav_start, 1)
