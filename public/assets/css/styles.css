@@ -128,28 +128,48 @@
 @media(max-width:480px){.apps-section-heading{margin-bottom:19px}.apps-upcoming-grid{grid-template-columns:1fr}.product-upcoming-card{display:grid;grid-template-columns:56px 1fr;gap:4px 14px;padding:18px}.product-upcoming-card img{grid-row:1/4;width:54px;height:54px}.product-upcoming-card h3{margin:0;font-size:1rem}.product-upcoming-card p{margin:0 0 3px}.product-upcoming-card a{margin-top:2px}.product-feature-art{height:185px}.product-feature-icon{left:12%;width:88px;height:88px}.product-feature-shot{right:12%;width:130px;height:245px;top:6px}.product-feature-actions .btn{width:100%}.product-detail-link{width:100%;text-align:center}.apps-games-copy{flex-basis:calc(100% - 105px)}.apps-games-link{margin:0;width:100%;text-align:center}}
 @media(prefers-reduced-motion:reduce){.product-feature-card,.product-upcoming-card,.apps-games-link{transition:none}}
 
-/* Portada · FREDDTECH JUEGOS como línea destacada sin competir con Aplicaciones. */
-.home-games-spotlight{padding:66px 0 72px;background:#0a1929;color:#f6fbff}
-.home-games-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:27px}
-.home-games-head h2{font-size:clamp(2.1rem,4vw,3.3rem);line-height:1.1;letter-spacing:-.045em;color:#f6fbff;margin:10px 0 12px}
-.home-games-head h2 span{color:#80e9d7}
-.home-games-head p{max-width:540px;color:#bdccd9;font-size:.98rem;margin:0}
-.home-games-main-link{flex-shrink:0;display:inline-flex;justify-content:center;align-items:center;gap:12px;padding:14px 19px;border-radius:13px;background:#f7d992;color:#183047;font-size:.87rem;font-weight:850}
-.home-games-main-link:hover{background:#fff0c6}
-.home-games-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.home-game-tile{min-width:0;overflow:hidden;background:#112b3e;border:1px solid #315065;border-radius:23px}
-.home-game-visual{height:230px;position:relative;display:flex;justify-content:center;align-items:center;overflow:hidden;isolation:isolate}
-.home-game-visual::before{content:"";position:absolute;inset:0;opacity:.8;z-index:-1;background:radial-gradient(circle at 40% 50%,#4c8791,#0d263d 74%)}
-.home-passport-visual::before{background:radial-gradient(circle at 42% 48%,#776b93,#182b49 76%)}
-.home-game-icon{width:128px;height:128px;border-radius:23%;object-fit:contain;box-shadow:0 18px 33px #020c1c77;z-index:1}
-.home-relight-visual{justify-content:flex-start;padding-left:20%}
-.home-game-peek{position:absolute;right:12%;top:19px;width:100px;height:auto;max-height:235px;object-fit:contain;transform:rotate(6deg);border:2px solid #56889a;border-radius:15px;box-shadow:0 20px 34px #071b2a55}
-.home-game-genre{position:absolute;left:18px;top:15px;color:#d3fff5;letter-spacing:.12em;font-size:.67rem;font-weight:850}
-.home-game-details{display:flex;align-items:end;justify-content:space-between;gap:20px;padding:22px 24px 24px}
-.home-game-details h3{font-size:1.35rem;color:#fff;margin:6px 0 7px;line-height:1.25}
-.home-game-details p{font-size:.86rem;color:#bbd1df;margin:0;max-width:36ch}
-.home-game-eyebrow{color:#82e3ce;font-size:.65rem;letter-spacing:.13em;font-weight:850}
-.home-game-details>a{white-space:nowrap;color:#f7d992;font-size:.84rem;font-weight:800;padding:9px 0;text-decoration:underline;text-underline-offset:4px}
-.home-games-note{color:#aec2d0;font-size:.78rem;margin:18px 0 0}
-@media(max-width:840px){.home-games-head{align-items:flex-start;flex-direction:column;gap:18px}.home-game-details{align-items:flex-start;flex-direction:column;gap:6px}.home-relight-visual{padding-left:13%}.home-game-peek{right:7%}}
-@media(max-width:640px){.home-games-spotlight{padding:48px 0 53px}.home-games-grid{grid-template-columns:1fr;gap:15px}.home-games-main-link{width:100%}.home-game-visual{height:198px}.home-game-details{padding:18px 19px 21px}.home-game-icon{width:104px;height:104px}.home-game-peek{width:90px}.home-relight-visual{padding-left:20%}}
+/* Único retoque visual: banner compacto FREDDTECH JUEGOS en Aplicaciones. */
+.apps-games-promo .apps-games-inner{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:linear-gradient(110deg,#102a45 0%,#164c66 53%,#183555 100%);
+  border:1px solid rgba(124,221,219,.32);
+  box-shadow:0 12px 30px rgba(17,47,76,.14);
+  color:#fff;
+  padding-block:20px;
+}
+.apps-games-promo .apps-games-inner::before{
+  content:"";position:absolute;z-index:-1;inset:-70% -18%;
+  background:radial-gradient(ellipse at 30% 55%,rgba(89,235,213,.20),transparent 43%),radial-gradient(ellipse at 87% 45%,rgba(255,209,121,.12),transparent 38%);
+  pointer-events:none;
+}
+.apps-games-promo .apps-games-inner::after{
+  content:"✦";position:absolute;right:21%;top:7px;color:#99eedc;opacity:.65;font-size:18px;pointer-events:none;
+}
+.apps-games-promo .apps-games-pictograms img{
+  border:2px solid #143e56;border-radius:12px;width:52px;height:52px;
+  box-shadow:0 4px 14px rgba(0,0,0,.24);
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+.apps-games-promo .apps-games-pictograms img:first-child{transform:rotate(-8deg)}
+.apps-games-promo .apps-games-pictograms img:last-child{transform:rotate(7deg)}
+.apps-games-promo .apps-games-inner:hover .apps-games-pictograms img:first-child{transform:rotate(-3deg) translateY(-3px)}
+.apps-games-promo .apps-games-inner:hover .apps-games-pictograms img:last-child{transform:rotate(2deg) translateY(-3px)}
+.apps-games-promo .apps-games-copy strong{color:#fff;font-size:1.06rem}
+.apps-games-promo .apps-games-copy span{color:#c6e0ee}
+.apps-games-promo .apps-games-link{
+  color:#153449;background:#ffe19b;border:1px solid #ffe19b;
+  box-shadow:0 6px 16px rgba(0,0,0,.15);transition:background .2s ease,transform .2s ease;
+}
+.apps-games-promo .apps-games-link:hover{background:#fff0c4;transform:translateY(-2px)}
+@media(max-width:480px){
+  .apps-games-promo .apps-games-inner{padding:17px 14px}
+  .apps-games-promo .apps-games-inner::after{right:15px}
+  .apps-games-promo .apps-games-pictograms img{width:45px;height:45px}
+  .apps-games-promo .apps-games-copy strong{font-size:.98rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .apps-games-promo .apps-games-pictograms img,.apps-games-promo .apps-games-link{transition:none!important}
+  .apps-games-promo .apps-games-inner:hover .apps-games-pictograms img:first-child{transform:rotate(-8deg)}
+  .apps-games-promo .apps-games-inner:hover .apps-games-pictograms img:last-child{transform:rotate(7deg)}
+  .apps-games-promo .apps-games-link:hover{transform:none}
+}
