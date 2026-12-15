@@ -49,7 +49,7 @@ def section_hero(label, heading, intro, bc=None):
 
 CATALOG = {
     'history': dict(name='¿Cuándo lo hice?', slug='cuando-lo-hice', icon='cuando-lo-hice.png', desc='Registra cuándo realizaste una actividad y consulta su historial para recordar la última vez.', quote='Recuerda la última vez.', features=[('Actividades a tu manera','Organiza actividades y categorías personalizadas.'),('Historial de registros','Consulta cuándo realizaste cada actividad.'),('Recordatorios','Recibe avisos para tus actividades.'),('Gestión sencilla','Edita, archiva y elimina registros con confirmación.')]),
-    'work': dict(name='Mi jornada - extra', slug='mi-jornada', icon='mi-jornada.png', desc='Registra entradas y salidas, organiza tus tramos de trabajo y consulta el tiempo de tu jornada.', quote='Tu tiempo de trabajo, más claro.', features=[('Entradas y salidas','Marca el inicio y fin de cada tramo de trabajo.'),('Varios tramos al día','Los descansos entre tramos no se suman al tiempo trabajado.'),('Historial por fecha','Consulta registros diarios y añade observaciones.'),('Jornada configurable','Configura tu jornada y revisa tus horas registradas.')]),
+    'work': dict(name='Mi Jornada - Extra', slug='mi-jornada', icon='mi-jornada.png', desc='Registra entradas y salidas, organiza tus tramos de trabajo y consulta el tiempo de tu jornada.', quote='Tu tiempo de trabajo, más claro.', features=[('Entradas y salidas','Marca el inicio y fin de cada tramo de trabajo.'),('Varios tramos al día','Los descansos entre tramos no se suman al tiempo trabajado.'),('Historial por fecha','Consulta registros diarios y añade observaciones.'),('Jornada configurable','Configura tu jornada y revisa tus horas registradas.')]),
     'service': dict(name='TecniRuta', slug='tecniruta', icon='tecniruta.png', desc='Organiza clientes, equipos y servicios técnicos en campo, con agenda e informes de trabajo.', quote='Cada servicio, bien organizado.', features=[('Clientes y equipos','Organiza clientes, ubicaciones y equipos.'),('Agenda de servicios','Consulta citas, trabajos pendientes y próximas revisiones.'),('Registro del trabajo','Conserva diagnósticos, procedimientos, repuestos y fotografías.'),('Informes y copias','Genera informes PDF y copias de tus registros.')])
 }
 
@@ -75,7 +75,7 @@ def catalog_detail(key):
         app = dict(name='¿Dónde Quedó?', slug='donde-quedo', icon='donde-quedo-icon.png', desc='Recuerda dónde guardaste tus objetos y encuentra cada cosa cuando la necesites.', quote='Menos buscar, más vivir.', features=[('Registro de objetos','Guarda el nombre, una foto y los detalles de tus objetos.'),('Ubicación de guardado','Recuerda el lugar donde dejaste cada cosa.'),('Búsqueda sencilla','Consulta tus registros para encontrar lo que necesitas.'),('Recordatorios','Programa avisos para revisar tus objetos.')])
     else:
         app = CATALOG[key]
-    state = 'Disponible en Google Play' if key in PLAY_URLS else 'En producción'
+    state = 'Disponible en Google Play' if key in PLAY_URLS else 'Publicación en Google Play'
     action = play_button(key) if key in PLAY_URLS else '<a class="btn btn-primary" href="mailto:freddtech26@gmail.com">Contactar al equipo</a>'
     availability = 'Consulta la disponibilidad para tu dispositivo y región en Google Play.' if key in PLAY_URLS else 'La aplicación ha pasado a producción en Google Play. Consulta su disponibilidad actual; el despliegue puede variar por cuenta o país.'
     features = ''.join(f'<article class="feature"><span class="feature-number">{i:02d}</span><h3>{title}</h3><p>{text}</p></article>' for i,(title,text) in enumerate(app['features'],1))
@@ -101,7 +101,7 @@ def app_visual(which, style="app-visual", caption=True):
 def app_card(which):
     if which in CATALOG:
         app = CATALOG[which]
-        name, status, kind, quote, desc, url = app['name'], ('Disponible en Google Play' if which in PLAY_URLS else 'En producción'), 'green', app['quote'], app['desc'], 'aplicaciones/'+app['slug']+'/'
+        name, status, kind, quote, desc, url = app['name'], ('Disponible en Google Play' if which in PLAY_URLS else 'Publicación en Google Play'), 'green', app['quote'], app['desc'], 'aplicaciones/'+app['slug']+'/'
     elif which == 'box':
         name, status, kind, quote, desc, url = '¿Dónde Quedó?', 'Disponible en Google Play', 'blue', 'Menos buscar, más vivir.', 'Recuerda dónde guardaste tus objetos y encuentra cada cosa cuando la necesites.', 'aplicaciones/donde-quedo/'
     else:
@@ -153,8 +153,8 @@ def home():
         <div class="value-row"><span class="value-icon">{ic('shield')}</span><div><h3>Confianza y cuidado</h3><p>Buenas prácticas de privacidad, calidad y seguridad.</p></div></div>
       </div></div></section>
     <section class="section"><div class="container"><div class="section-head"><span class="eyebrow">03 / Mantente al día</span><h2>Lo nuevo en <span class="text-blue">FREDDTECH.</span></h2>
-       <p>Conoce nuestras aplicaciones en preparación y los siguientes pasos del proyecto.</p></div>
-       <div class="news-list"><article class="news-card"><span class="kicker">En preparación</span><h3>Un espacio para nuestras aplicaciones</h3><p>Estamos construyendo un sitio donde explorar cada solución y encontrar su información oficial.</p></article>
+       <p>Descubre los lanzamientos, mejoras y novedades de nuestras aplicaciones.</p></div>
+       <div class="news-list"><article class="news-card"><span class="kicker">En preparación</span><h3>Nuevas aplicaciones en el catálogo FREDDTECH</h3><p>¿Cuándo lo hice?, Mi Auto al Día y TecniRuta ya pasaron a producción. Explora sus funciones y consulta la disponibilidad de cada app.</p></article>
        <article class="news-card"><span class="kicker">Disponible en Google Play</span><h3>Mi Jornada - Extra</h3><p>Mi Jornada - Extra ya está disponible en Google Play. ¿Cuándo lo hice?, TecniRuta y Mi Auto al Día han pasado a producción.</p></article></div>
        <div class="space-top-25">{link('Ver novedades','novedades/','btn btn-plain','arrow-right')}</div></div></section>
     <section class="cta-section"><div class="container"><div class="cta-panel"><div><span class="eyebrow">Hablemos de soluciones</span><h2>¿Tienes una idea o necesitas ayuda?</h2><p>Encuentra respuestas, consulta el estado de nuestras apps y descubre cómo contactar con el equipo.</p></div>
@@ -241,10 +241,10 @@ def privacy_app(which):
 
 def news():
     return section_hero('Novedades','Ideas que avanzan.<br><span class="text-blue">Apps que evolucionan.</span>','Un espacio para comunicar futuros lanzamientos, mejoras y noticias reales de nuestras aplicaciones.',[('Novedades','novedades/')]) + f'''<section class="section"><div class="container"><div class="news-list">
-       <article class="news-card"><span class="kicker">Sitio web · En preparación</span><h3>Un nuevo hogar para FREDDTECH</h3><p>Esta primera versión reúne nuestras aplicaciones, filosofía, soporte y secciones de documentación en una sola experiencia.</p></article>
+       <article class="news-card"><span class="kicker">Sitio web · En preparación</span><h3>ReLight ya tiene su galería de imágenes</h3><p>Conoce ReLight a través de imágenes de inicio, mundos, tienda, logros y personalización.</p></article>
        <article class="news-card"><span class="kicker">Disponible en Google Play</span><h3>Mi Jornada - Extra</h3><p>Mi Jornada - Extra ya está disponible en Google Play. ¿Cuándo lo hice?, TecniRuta y Mi Auto al Día han pasado a producción.</p></article>
        <article class="news-card"><span class="kicker">Aplicación · Disponible en Google Play</span><h3>¿Dónde Quedó?</h3><p>La app Android que ayuda a recordar dónde se guardaron los objetos ya está disponible en Google Play.</p></article>
-       <article class="news-card"><span class="kicker">En producción</span><h3>Mi Auto al Día</h3><p>Una bitácora para autos y motos: mantenimientos, kilometraje y avisos. Ha pasado a producción.</p></article>
+       <article class="news-card"><span class="kicker">Publicación en Google Play</span><h3>Mi Auto al Día</h3><p>Una bitácora para autos y motos: mantenimientos, kilometraje y avisos. Ha pasado a producción.</p></article>
        <article class="news-card"><span class="kicker">Próximas publicaciones</span><h3>Actualizaciones verificadas</h3><p>Publicaremos fechas y enlaces solo cuando existan anuncios oficiales confirmados. No se muestran cifras de usuarios ni estadísticas inventadas.</p></article>
       </div></div></section>'''
 
@@ -294,7 +294,7 @@ def render_page(slug, title, description, body, active=''):
     <a class="brand" href="{root}" aria-label="FREDDTECH, volver al inicio"><img class="brand-symbol" src="{root}assets/img/freddtech-symbol.svg?v=curva-1" width="44" height="44" alt=""><span class="brand-label">FREDD<span class="brand-highlight">TECH</span><span class="brand-caption">Pequeñas apps. Grandes soluciones.</span></span></a>
     <p class="footer-about">Pequeñas apps. Grandes soluciones. Tecnología práctica para resolver problemas reales de la vida cotidiana.</p></div>
     <div class="footer-col"><h3>Explora</h3><a href="{root}aplicaciones/">Aplicaciones</a><a href="{root}nosotros/">Sobre FREDDTECH</a><a href="{root}novedades/">Novedades</a></div>
-    <div class="footer-col"><h3>Ayuda</h3><a href="mailto:freddtech26@gmail.com">freddtech26@gmail.com</a><a href="{root}soporte/">Centro de soporte</a><a href="{root}aplicaciones/donde-quedo/">¿Dónde Quedó?</a><a href="{root}aplicaciones/cuando-lo-hice/">¿Cuándo lo hice?</a><a href="{root}aplicaciones/mi-jornada/">Mi jornada - extra</a><a href="{root}aplicaciones/tecniruta/">TecniRuta</a><a href="{root}aplicaciones/mi-auto-al-dia/">Mi Auto al Día</a></div>
+    <div class="footer-col"><h3>Ayuda</h3><a href="mailto:freddtech26@gmail.com">freddtech26@gmail.com</a><a href="{root}soporte/">Centro de soporte</a><a href="{root}aplicaciones/donde-quedo/">¿Dónde Quedó?</a><a href="{root}aplicaciones/cuando-lo-hice/">¿Cuándo lo hice?</a><a href="{root}aplicaciones/mi-jornada/">Mi Jornada - Extra</a><a href="{root}aplicaciones/tecniruta/">TecniRuta</a><a href="{root}aplicaciones/mi-auto-al-dia/">Mi Auto al Día</a></div>
     <div class="footer-col"><h3>Legal</h3><a href="{root}#opciones-privacidad">Opciones de privacidad</a><a href="{root}privacidad/web/">Privacidad y cookies de la web</a><a href="{root}privacidad/">Privacidad</a><a href="{root}terminos/">Términos de uso</a></div>
   </div><div class="footer-bottom"><span>© <span data-year>2026</span> FREDDTECH. Pequeñas apps. Grandes soluciones.</span>
   <span>Hecho para simplificar lo cotidiano.</span></div></div></footer>
