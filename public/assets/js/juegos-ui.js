@@ -5,9 +5,50 @@
   const motion = () => reduceMotion.matches ? 'instant' : 'smooth';
   document.querySelectorAll('[data-games-slider]').forEach(slider => {
     const cards = [...slider.querySelectorAll('.game-card')];
-    const step = () => (cards[0]?.getBoundingClientRect().width || 300) + 20;
-    document.querySelector('[data-slide-prev]')?.addEventListener('click', () => slider.scrollBy({left:-step(),behavior:motion()}));
-    document.querySelector('[data-slide-next]')?.addEventListener('click', () => slider.scrollBy({left:step(),behavior:motion()}));
+    const jumpButtons = [...document.querySelectorAll('[data-game-jump]')];
+    const counter = document.querySelector('[data-game-counter]');
+    const previous = document.querySelector('[data-slide-prev]');
+    const next = document.querySelector('[data-slide-next]');
+    const controls = document.querySelector('.featured-controls .carousel-controls');
+    let active = 0;
+    let frame = 0;
+    const overflow = () => slider.scrollWidth > slider.clientWidth + 3;
+    const render = () => {
+      if (!cards.length) return;
+      const middle = slider.getBoundingClientRect().left + slider.clientWidth / 2;
+      let closest = 0, best = Infinity;
+      cards.forEach((card, index) => {
+        const rect = card.getBoundingClientRect();
+        const distance = Math.abs(rect.left + rect.width / 2 - middle);
+        if (distance < best) {best = distance; closest = index;}
+      });
+      active = closest;
+      if (counter) counter.textContent = String(active + 1).padStart(2, '0') + ' / ' + String(cards.length).padStart(2, '0');
+      jumpButtons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === active)));
+      const hasOverflow = overflow();
+      if (controls) controls.hidden = !hasOverflow;
+      if (previous) previous.disabled = !hasOverflow || slider.scrollLeft < 3;
+      if (next) next.disabled = !hasOverflow || slider.scrollLeft >= slider.scrollWidth - slider.clientWidth - 3;
+    };
+    const goTo = index => {
+      if (!cards.length) return;
+      const target = Math.max(0, Math.min(cards.length - 1, index));
+      const card = cards[target];
+      const rect = card.getBoundingClientRect();
+      const track = slider.getBoundingClientRect();
+      slider.scrollTo({left: slider.scrollLeft + rect.left - track.left - 4, behavior: motion()});
+      if (counter) counter.textContent = String(target + 1).padStart(2, '0') + ' / ' + String(cards.length).padStart(2, '0');
+      jumpButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === target)));
+    };
+    jumpButtons.forEach((button, i) => button.addEventListener('click', () => goTo(i)));
+    previous?.addEventListener('click', () => goTo(active - 1));
+    next?.addEventListener('click', () => goTo(active + 1));
+    slider.addEventListener('scroll', () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {frame = 0; render();});
+    }, {passive:true});
+    window.addEventListener('resize', render, {passive:true});
+    render();
   });
   document.querySelectorAll('[data-shot-track]').forEach(track => {
     const buttons = [...track.querySelectorAll('button[data-image-src]')];
