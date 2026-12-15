@@ -74,3 +74,8 @@
 @media(max-width:700px){.hero-real-preview .hero-preview-link{width:min(235px,56%)}.hero-real-preview .float-note{max-width:45%;padding:10px}.float-note .note-words strong{font-size:.73rem}.float-note .note-words small{font-size:.65rem;white-space:normal}.hero-real-preview .note-one{right:0;top:20%}.hero-real-preview .note-two{left:0;bottom:24%}.hero-real-preview .hero-preview-caption{bottom:7px}}
 @media(max-width:390px){.hero-real-preview .float-note{padding:7px;gap:6px}.hero-real-preview .float-note .note-symbol{width:28px;height:28px;flex-shrink:0}}
 @media(prefers-reduced-motion:reduce){.hero-real-preview .hero-preview-link{transition:none}.hero-real-preview .hero-preview-link:hover{transform:none}}
+
+/* Footer renovado: identidad + Explora / Aplicaciones / Ayuda / Legal. */
+.site-footer .footer-grid{grid-template-columns:minmax(190px,1.4fr) repeat(4,minmax(0,1fr));column-gap:clamp(18px,3vw,42px);row-gap:30px}
+@media(max-width:1040px){.site-footer .footer-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.site-footer .footer-main{grid-column:1/-1}}
+@media(max-width:720px){.site-footer .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px;row-gap:26px}.site-footer .footer-main{grid-column:1/-1}.site-footer .footer-col{min-width:0}.site-footer .footer-col a{overflow-wrap:anywhere}}
