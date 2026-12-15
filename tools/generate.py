@@ -149,7 +149,7 @@ def home():
       </div></div></section>
     <section class="section"><div class="container"><div class="section-head"><span class="eyebrow">03 / Mantente al día</span><h2>Lo nuevo en <span class="text-blue">FREDDTECH.</span></h2>
        <p>Descubre los lanzamientos, mejoras y novedades de nuestras aplicaciones.</p></div>
-       <div class="news-list"><article class="news-card"><span class="kicker">En preparación</span><h3>Nuevas aplicaciones en el catálogo FREDDTECH</h3><p>¿Cuándo lo hice?, Mi Auto al Día y TecniRuta ya pasaron a producción. Explora sus funciones y consulta la disponibilidad de cada app.</p></article>
+       <div class="news-list"><article class="news-card"><span class="kicker">Novedades · Diciembre de 2026</span><h3>Nuevas aplicaciones en el catálogo FREDDTECH</h3><p>¿Cuándo lo hice?, Mi Auto al Día y TecniRuta ya pasaron a producción. Explora sus funciones y consulta la disponibilidad de cada app.</p></article>
        <article class="news-card"><span class="kicker">Disponible en Google Play</span><h3>Mi Jornada - Extra</h3><p>Mi Jornada - Extra ya está disponible en Google Play. ¿Cuándo lo hice?, TecniRuta y Mi Auto al Día han pasado a producción.</p></article></div>
        <div class="space-top-25">{link('Ver novedades','novedades/','btn btn-plain','arrow-right')}</div></div></section>
     <section class="cta-section"><div class="container"><div class="cta-panel"><div><span class="eyebrow">Hablemos de soluciones</span><h2>¿Tienes una idea o necesitas ayuda?</h2><p>Encuentra respuestas, consulta el estado de nuestras apps y descubre cómo contactar con el equipo.</p></div>
@@ -236,7 +236,7 @@ def privacy_app(which):
 
 def news():
     return section_hero('Novedades','Ideas que avanzan.<br><span class="text-blue">Apps que evolucionan.</span>','Un espacio para comunicar futuros lanzamientos, mejoras y noticias reales de nuestras aplicaciones.',[('Novedades','novedades/')]) + f'''<section class="section"><div class="container"><div class="news-list">
-       <article class="news-card"><span class="kicker">Sitio web · En preparación</span><h3>ReLight ya tiene su galería de imágenes</h3><p>Conoce ReLight a través de imágenes de inicio, mundos, tienda, logros y personalización.</p></article>
+       <article class="news-card"><span class="kicker">FREDDTECH JUEGOS · Diciembre de 2026</span><h3>ReLight ya tiene su galería de imágenes</h3><p>Conoce ReLight a través de imágenes de inicio, mundos, tienda, logros y personalización.</p><a class="btn btn-secondary" href="../juegos/relight/">Explorar ReLight</a></article>
        <article class="news-card"><span class="kicker">Disponible en Google Play</span><h3>Mi Jornada - Extra</h3><p>Mi Jornada - Extra ya está disponible en Google Play. ¿Cuándo lo hice?, TecniRuta y Mi Auto al Día han pasado a producción.</p></article>
        <article class="news-card"><span class="kicker">Aplicación · Disponible en Google Play</span><h3>¿Dónde Quedó?</h3><p>La app Android que ayuda a recordar dónde se guardaron los objetos ya está disponible en Google Play.</p></article>
        <article class="news-card"><span class="kicker">Publicación en Google Play</span><h3>Mi Auto al Día</h3><p>Una bitácora para autos y motos: mantenimientos, kilometraje y avisos. Ha pasado a producción.</p></article>
