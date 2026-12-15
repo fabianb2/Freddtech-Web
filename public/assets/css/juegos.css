@@ -313,3 +313,32 @@ p {color:var(--sub)}
   position:relative;
   z-index:1;
 }
+
+/* FREDDTECH JUEGOS — nueva visión: dos mundos, una misma chispa. */
+.hero-text h1{font-size:clamp(3rem,5.8vw,5.8rem);max-width:11.5ch;text-wrap:balance}
+.showcase-relight .showcase-relight-logo{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:25px}
+.game-worlds-area{padding:78px 0 88px;background:linear-gradient(180deg,#071625,#0c2235);border-top:1px solid var(--line)}
+.worlds-heading{margin-bottom:30px}
+.worlds-heading h2{font-size:clamp(2rem,4.6vw,3.65rem);margin:13px 0 9px}
+.worlds-heading h2 em{color:var(--aqua);font-style:normal}
+.worlds-heading p{margin:0;font-size:.96rem}
+.worlds-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.world-choice{position:relative;min-width:0;min-height:275px;overflow:hidden;isolation:isolate;border:1px solid rgba(188,222,240,.16);border-radius:24px;padding:24px;display:flex;align-items:flex-end;gap:21px;transition:border-color .25s,transform .25s,box-shadow .25s}
+.world-choice:hover{border-color:rgba(109,238,213,.7);transform:translateY(-3px);box-shadow:0 15px 40px #0005}
+.world-choice::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none}
+.world-passport::before{background:radial-gradient(circle at 20% 44%,rgba(255,210,133,.25),transparent 47%),linear-gradient(135deg,#3a303a,#12263d)}
+.world-relight::before{background:radial-gradient(circle at 20% 44%,rgba(57,218,213,.22),transparent 47%),linear-gradient(135deg,#123b4b,#13243b)}
+.world-choice-number{position:absolute;top:20px;left:24px;color:#c7e0ed;font-size:.65rem;font-weight:850;letter-spacing:.13em}
+.world-choice>img{width:110px;height:110px;object-fit:contain;border-radius:24px;flex:none;filter:drop-shadow(0 12px 20px #0007);transform:rotate(-5deg)}
+.world-relight>img{transform:rotate(5deg)}
+.world-choice-content{display:flex;flex-direction:column;gap:11px;min-width:0}
+.world-choice-content strong{font-size:1.44rem;font-weight:850;line-height:1.15;letter-spacing:-.035em}
+.world-choice-content>span:not(.world-choice-action){font-size:.89rem;color:#c4d7e5;line-height:1.55}
+.world-choice-action{color:var(--aqua);font-weight:850;font-size:.83rem;margin-top:4px}
+.universe-area{background:linear-gradient(140deg,#102b40,#123a4d)}
+.universe-list>div{transition:border-color .2s,transform .2s}
+.universe-list>div:hover{transform:translateX(3px);border-color:rgba(107,230,215,.4)}
+.community-panel{background:radial-gradient(circle at 90% 20%,rgba(82,222,202,.20),transparent 45%),linear-gradient(120deg,#12364b,#164b5a)}
+@media(max-width:760px){.game-worlds-area{padding:55px 0 62px}.worlds-grid{grid-template-columns:1fr;gap:15px}.world-choice{min-height:225px}.hero-text h1{max-width:14ch}}
+@media(max-width:480px){.world-choice{min-height:0;padding:68px 19px 22px;gap:16px}.world-choice-number{left:20px}.world-choice>img{width:78px;height:78px;border-radius:18px}.world-choice-content strong{font-size:1.19rem}.world-choice-content>span:not(.world-choice-action){font-size:.81rem}.hero-text h1{font-size:clamp(2.65rem,11vw,3.6rem)}}
+@media(prefers-reduced-motion:reduce){.world-choice,.universe-list>div{transition:none}.world-choice:hover,.universe-list>div:hover{transform:none}}
