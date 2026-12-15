@@ -75,9 +75,9 @@ def catalog_detail(key):
         app = dict(name='¿Dónde Quedó?', slug='donde-quedo', icon='donde-quedo-icon.png', desc='Recuerda dónde guardaste tus objetos y encuentra cada cosa cuando la necesites.', quote='Menos buscar, más vivir.', features=[('Registro de objetos','Guarda el nombre, una foto y los detalles de tus objetos.'),('Ubicación de guardado','Recuerda el lugar donde dejaste cada cosa.'),('Búsqueda sencilla','Consulta tus registros para encontrar lo que necesitas.'),('Recordatorios','Programa avisos para revisar tus objetos.')])
     else:
         app = CATALOG[key]
-    state = 'Disponible en Google Play' if key in PLAY_URLS else 'Publicación en Google Play'
+    state = 'Disponible en Google Play' if key in PLAY_URLS else 'Próximamente en Google Play'
     action = play_button(key) if key in PLAY_URLS else '<a class="btn btn-primary" href="mailto:freddtech26@gmail.com">Contactar al equipo</a>'
-    availability = 'Consulta la disponibilidad para tu dispositivo y región en Google Play.' if key in PLAY_URLS else 'La aplicación ha pasado a producción en Google Play. Consulta su disponibilidad actual; el despliegue puede variar por cuenta o país.'
+    availability = 'Consulta la disponibilidad para tu dispositivo y región en Google Play.' if key in PLAY_URLS else 'Consulta con nuestro equipo la disponibilidad actual de descarga en Google Play para tu región.'
     features = ''.join(f'<article class="feature"><span class="feature-number">{i:02d}</span><h3>{title}</h3><p>{text}</p></article>' for i,(title,text) in enumerate(app['features'],1))
     return f'''<section class="app-detail-hero"><div class="container">{breadcrumb([('Aplicaciones','aplicaciones/'),(app['name'],'aplicaciones/'+app['slug']+'/')])}<div class="app-detail-intro"><div class="app-detail-copy">{badge(state,'green')}<h1>{app['name']}</h1><p class="app-detail-tagline">{app['quote']}</p><p class="app-detail-description">{app['desc']}</p><div class="buttons">{action}<a href="#capturas" class="btn btn-secondary">Explorar capturas {ic('arrow-right')}</a></div><p class="app-availability">{availability}</p></div><img class="app-detail-icon" src="{{{{ASSET}}}}assets/img/{app['icon']}" alt="Icono de {app['name']}" width="512" height="512"></div><nav class="app-detail-nav" aria-label="Secciones de la aplicación"><a href="#capturas">Capturas</a><a href="#funciones">Funciones</a><a href="#ayuda-app">Soporte</a></nav></div></section>''' + screenshot_gallery(key) + f'''<section class="section app-features" id="funciones"><div class="container"><div class="section-head"><span class="eyebrow">Pensada para ti</span><h2>Lo que puedes hacer</h2></div><div class="feature-list">{features}</div></div></section><section class="app-help" id="ayuda-app"><div class="container"><div class="contact-card"><div><span class="eyebrow">Estamos para ayudarte</span><h2>¿Tienes alguna consulta?</h2><p>Indica el nombre de la app y cuéntanos cómo podemos ayudarte.</p></div><a class="btn btn-secondary" href="mailto:freddtech26@gmail.com">freddtech26@gmail.com {ic('arrow-up-right')}</a></div></div></section>'''
 
@@ -87,7 +87,7 @@ def app_visual(which, style="app-visual", caption=True):
         return catalog_visual(which, style, caption)
     if which == 'box':
         cls = 'detail-art' if style == 'detail-art' else 'app-visual mint'
-        cap = '<span class="visual-caption">Icono oficial</span>' if caption and style != 'detail-art' else ''
+        cap = '' if caption and style != 'detail-art' else ''
         return f'<div class="{cls}" aria-label="Icono oficial de ¿Dónde Quedó?"><div class="app-symbol official-app-symbol"><img src="{{{{ASSET}}}}assets/img/donde-quedo-icon.png" width="512" height="512" alt="Icono de ¿Dónde Quedó?: una caja sonriente sobre fondo azul"></div>{cap}</div>'
     mint = which == 'box'
     icon = 'box' if mint else 'calendar'
@@ -101,7 +101,7 @@ def app_visual(which, style="app-visual", caption=True):
 def app_card(which):
     if which in CATALOG:
         app = CATALOG[which]
-        name, status, kind, quote, desc, url = app['name'], ('Disponible en Google Play' if which in PLAY_URLS else 'Publicación en Google Play'), 'green', app['quote'], app['desc'], 'aplicaciones/'+app['slug']+'/'
+        name, status, kind, quote, desc, url = app['name'], ('Disponible en Google Play' if which in PLAY_URLS else 'Próximamente en Google Play'), 'green', app['quote'], app['desc'], 'aplicaciones/'+app['slug']+'/'
     elif which == 'box':
         name, status, kind, quote, desc, url = '¿Dónde Quedó?', 'Disponible en Google Play', 'blue', 'Menos buscar, más vivir.', 'Recuerda dónde guardaste tus objetos y encuentra cada cosa cuando la necesites.', 'aplicaciones/donde-quedo/'
     else:
@@ -239,7 +239,7 @@ def news():
        <article class="news-card"><span class="kicker">FREDDTECH JUEGOS · Diciembre de 2026</span><h3>ReLight ya tiene su galería de imágenes</h3><p>Conoce ReLight a través de imágenes de inicio, mundos, tienda, logros y personalización.</p><a class="btn btn-secondary" href="../juegos/relight/">Explorar ReLight</a></article>
        <article class="news-card"><span class="kicker">Disponible en Google Play</span><h3>Mi Jornada - Extra</h3><p>Mi Jornada - Extra ya está disponible en Google Play. ¿Cuándo lo hice?, TecniRuta y Mi Auto al Día han pasado a producción.</p></article>
        <article class="news-card"><span class="kicker">Aplicación · Disponible en Google Play</span><h3>¿Dónde Quedó?</h3><p>La app Android que ayuda a recordar dónde se guardaron los objetos ya está disponible en Google Play.</p></article>
-       <article class="news-card"><span class="kicker">Publicación en Google Play</span><h3>Mi Auto al Día</h3><p>Una bitácora para autos y motos: mantenimientos, kilometraje y avisos. Ha pasado a producción.</p></article>
+       <article class="news-card"><span class="kicker">Próximamente en Google Play</span><h3>Mi Auto al Día</h3><p>Una bitácora para autos y motos: mantenimientos, kilometraje y avisos. Ha pasado a producción.</p></article>
        <article class="news-card"><span class="kicker">Próximas publicaciones</span><h3>Actualizaciones verificadas</h3><p>Publicaremos fechas y enlaces solo cuando existan anuncios oficiales confirmados. No se muestran cifras de usuarios ni estadísticas inventadas.</p></article>
       </div></div></section>'''
 
@@ -289,8 +289,8 @@ def render_page(slug, title, description, body, active=''):
     <a class="brand" href="{root}" aria-label="FREDDTECH, volver al inicio"><img class="brand-symbol" src="{root}assets/img/freddtech-symbol.svg?v=curva-1" width="44" height="44" alt=""><span class="brand-label">FREDD<span class="brand-highlight">TECH</span><span class="brand-caption">Pequeñas apps. Grandes soluciones.</span></span></a>
     <p class="footer-about">Pequeñas apps. Grandes soluciones. Tecnología práctica para resolver problemas reales de la vida cotidiana.</p></div>
     <div class="footer-col"><h3>Explora</h3><a href="{root}aplicaciones/">Aplicaciones</a><a href="{root}nosotros/">Sobre FREDDTECH</a><a href="{root}novedades/">Novedades</a></div>
-    <div class="footer-col"><h3>Ayuda</h3><a href="mailto:freddtech26@gmail.com">freddtech26@gmail.com</a><a href="{root}soporte/">Centro de soporte</a><a href="{root}aplicaciones/donde-quedo/">¿Dónde Quedó?</a><a href="{root}aplicaciones/cuando-lo-hice/">¿Cuándo lo hice?</a><a href="{root}aplicaciones/mi-jornada/">Mi Jornada - Extra</a><a href="{root}aplicaciones/tecniruta/">TecniRuta</a><a href="{root}aplicaciones/mi-auto-al-dia/">Mi Auto al Día</a></div>
-    <div class="footer-col"><h3>Legal</h3><a href="{root}#opciones-privacidad">Opciones de privacidad</a><a href="{root}privacidad/web/">Privacidad y cookies de la web</a><a href="{root}privacidad/">Privacidad</a><a href="{root}terminos/">Términos de uso</a></div>
+    <div class="footer-col"><h3>Ayuda</h3><a href="mailto:freddtech26@gmail.com">freddtech26@gmail.com</a><a href="{root}soporte/">Centro de soporte</a></div>
+    <div class="footer-col"><h3>Aplicaciones</h3><a href="{root}aplicaciones/donde-quedo/">¿Dónde Quedó?</a><a href="{root}aplicaciones/cuando-lo-hice/">¿Cuándo lo hice?</a><a href="{root}aplicaciones/mi-jornada/">Mi Jornada - Extra</a><a href="{root}aplicaciones/tecniruta/">TecniRuta</a><a href="{root}aplicaciones/mi-auto-al-dia/">Mi Auto al Día</a></div><div class="footer-col"><h3>Legal</h3><a href="{root}#opciones-privacidad">Opciones de privacidad</a><a href="{root}privacidad/web/">Privacidad y cookies de la web</a><a href="{root}privacidad/">Privacidad</a><a href="{root}terminos/">Términos de uso</a></div>
   </div><div class="footer-bottom"><span>© <span data-year>2026</span> FREDDTECH. Pequeñas apps. Grandes soluciones.</span>
   <span>Hecho para simplificar lo cotidiano.</span></div></div></footer>
   </body></html>'''
