@@ -342,3 +342,24 @@ p {color:var(--sub)}
 @media(max-width:760px){.game-worlds-area{padding:55px 0 62px}.worlds-grid{grid-template-columns:1fr;gap:15px}.world-choice{min-height:225px}.hero-text h1{max-width:14ch}}
 @media(max-width:480px){.world-choice{min-height:0;padding:68px 19px 22px;gap:16px}.world-choice-number{left:20px}.world-choice>img{width:78px;height:78px;border-radius:18px}.world-choice-content strong{font-size:1.19rem}.world-choice-content>span:not(.world-choice-action){font-size:.81rem}.hero-text h1{font-size:clamp(2.65rem,11vw,3.6rem)}}
 @media(prefers-reduced-motion:reduce){.world-choice,.universe-list>div{transition:none}.world-choice:hover,.universe-list>div:hover{transform:none}}
+
+/* Tercer juego: identidad de alquimia en fase de desarrollo. */
+.alchemy-art{background:radial-gradient(circle at 47% 57%,#503568 0%,#261d43 54%,#15172c 100%)}
+.alchemy-art::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 20% 25%,#e3b47d90 1px,transparent 3px),radial-gradient(circle at 80% 70%,#ca80e58a 1px,transparent 3px);background-size:71px 81px,103px 112px;opacity:.72}
+.alchemy-glow{position:absolute;inset:10%;background:radial-gradient(circle,rgba(199,128,245,.25),transparent 62%);pointer-events:none}
+.alchemy-concept-icon{position:relative;z-index:1;width:180px;height:180px;object-fit:contain;filter:drop-shadow(0 18px 28px #0604159a)}
+.alchemy-art .art-category{background:#30203c;color:#f3d2ff;border:1px solid #9473b58a}
+.alchemy-card .state-development{background:rgba(193,137,245,.08);border-color:rgba(213,147,255,.25);color:#e4c4ff}
+.alchemy-card .state-development .state-dot{background:#c68bf1;box-shadow:0 0 0 4px #aa6de11c}
+.alchemy-coming-label{color:#c7a7e3;cursor:default;text-decoration:none}
+@media(min-width:801px){.games-grid:has(.alchemy-card){grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.games-grid:has(.alchemy-card) .game-art{height:248px}.games-grid:has(.alchemy-card) .game-card-body{padding:25px 22px}.games-grid:has(.alchemy-card) .game-card-body h3{font-size:clamp(1.35rem,1.8vw,1.75rem)}.games-grid:has(.alchemy-card) .game-card-body p{font-size:.88rem}.games-grid:has(.alchemy-card) .card-actions{gap:12px;flex-wrap:wrap}.games-grid:has(.alchemy-card) .card-actions a{font-size:.82rem}}
+@media(max-width:800px){.games-grid:has(.alchemy-card) .alchemy-card{scroll-snap-align:center}}
+
+/* Ficha de Alquimia: proyecto en desarrollo; sin capturas ni descargas inventadas. */
+.alchemy-detail-hero{background:radial-gradient(circle at 76% 40%,#56376b66,transparent 50%),linear-gradient(145deg,#101627,#241b38)}
+.alchemy-detail-art{position:relative;background:radial-gradient(circle,#563e74,#1c1932 78%);border:1px solid #9b72a955;border-radius:28px}
+.alchemy-detail-art img{width:min(70%,240px);height:auto;aspect-ratio:1;object-fit:contain;border-radius:24px;box-shadow:0 14px 34px #06041266}
+.alchemy-concept-caption{position:absolute;left:12px;right:12px;bottom:13px;color:#d4c2e7;text-align:center;font-size:.72rem;letter-spacing:.01em}
+.alchemy-detail-hero .overline{color:#e1adf7}
+.alchemy-detail-hero .game-btn.primary{background:#e8bbf5;color:#291835}
+.alchemy-detail-hero .game-btn.primary:hover{background:#f6daff}
