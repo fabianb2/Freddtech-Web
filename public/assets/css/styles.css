@@ -52,3 +52,12 @@
   text-transform:uppercase; letter-spacing:.24em; text-shadow:0 0 18px rgba(75,242,222,.50);
 }
 @media(prefers-reduced-motion:reduce) { .ft-wormhole{display:none !important} }
+
+/* Promoción renovada de FREDDTECH JUEGOS: identidad visual real de ambos juegos. */
+.games-feature-icons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;justify-items:center;gap:clamp(12px,2.5vw,24px);width:100%;max-width:360px;margin:auto}
+.games-feature-icons a{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#ecf8fa;font-size:.88rem;font-weight:800;text-align:center}
+.games-feature-icons img{display:block;width:min(100%,155px);height:auto;aspect-ratio:1;object-fit:contain;border-radius:23%;box-shadow:0 14px 29px #071c2d66;transition:transform .25s ease,box-shadow .25s ease}
+.games-feature-icons a:hover img{transform:translateY(-5px);box-shadow:0 19px 34px #071c2dbb}
+.games-feature-icons a:focus-visible{outline:3px solid #ffda80;border-radius:16px;outline-offset:6px}
+@media(max-width:700px){.games-feature-icons{max-width:300px;justify-items:start;margin:5px 0 0}.games-feature-icons img{width:min(100%,125px)}}
+@media(prefers-reduced-motion:reduce){.games-feature-icons img{transition:none}.games-feature-icons a:hover img{transform:none}}
