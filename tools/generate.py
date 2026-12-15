@@ -101,13 +101,13 @@ def app_visual(which, style="app-visual", caption=True):
 def app_card(which):
     if which in CATALOG:
         app = CATALOG[which]
-        name, status, kind, quote, desc, url = app['name'], ('Disponible en Google Play' if which in PLAY_URLS else 'Próximamente en Google Play'), 'green', app['quote'], app['desc'], 'aplicaciones/'+app['slug']+'/'
+        name, status, kind, quote, desc, url = app['name'], ('Disponible en Google Play' if which in PLAY_URLS else 'Próximamente en Google Play'), ('green' if which in PLAY_URLS else 'blue'), app['quote'], app['desc'], 'aplicaciones/'+app['slug']+'/'
     elif which == 'box':
         name, status, kind, quote, desc, url = '¿Dónde Quedó?', 'Disponible en Google Play', 'blue', 'Menos buscar, más vivir.', 'Recuerda dónde guardaste tus objetos y encuentra cada cosa cuando la necesites.', 'aplicaciones/donde-quedo/'
     else:
         name, status, kind, quote, desc, url = '¿Cuánto Queda?', 'En planificación', 'peach', 'Menos desperdicio, más ahorro.', 'Organiza productos, revisa fechas de caducidad y recibe alertas antes de su vencimiento.', 'aplicaciones/cuanto-queda/'
     return f'''<article class="app-card">{app_visual(which)}<div class="card-content">{badge(status,kind)}<h3>{name}</h3><p>{desc}</p>
-      <div class="card-bottom"><strong>{quote}</strong>{link('Ver detalles',url,'','arrow-right')}</div>{play_button(which) if which in PLAY_URLS else ''}</div></article>'''
+      <div class="card-bottom"><strong>{quote}</strong>{link('Ver detalles',url,'','arrow-right')}</div>{play_button(which) if which in PLAY_URLS else (('<a class="btn btn-secondary" href="mailto:freddtech26@gmail.com?subject=Consulta%20de%20descarga%20' + app['slug'] + '">Consultar descarga</a>') if which in CATALOG else '')}</div></article>'''
 
 
 def foot_note():
