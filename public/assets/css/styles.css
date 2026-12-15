@@ -61,3 +61,16 @@
 .games-feature-icons a:focus-visible{outline:3px solid #ffda80;border-radius:16px;outline-offset:6px}
 @media(max-width:700px){.games-feature-icons{max-width:300px;justify-items:start;margin:5px 0 0}.games-feature-icons img{width:min(100%,125px)}}
 @media(prefers-reduced-motion:reduce){.games-feature-icons img{transition:none}.games-feature-icons a:hover img{transform:none}}
+
+/* Auditoría visual: experiencia real y legibilidad en la cabecera. */
+.hero-real-preview .hero-preview-link{display:block;position:relative;z-index:1;width:min(244px,62%);border-radius:28px;transition:transform .22s ease}
+.hero-real-preview .hero-preview-link:hover{transform:translateY(-4px)}
+.hero-real-preview .hero-preview-image{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;border-radius:24px;box-shadow:18px 29px 47px rgba(35,56,76,.23)}
+.hero-real-preview .hero-preview-caption{position:absolute;bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap;color:var(--blue-dark);font-size:.78rem;font-weight:800;z-index:2;text-decoration:underline;text-underline-offset:4px}
+.float-note .note-words{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;line-height:1.3}
+.float-note .note-words strong,.float-note .note-words small{display:block;white-space:nowrap;line-height:1.3}
+.hero-real-preview .note-one{right:-3px;top:80px}
+.hero-real-preview .note-two{left:-4px;bottom:104px}
+@media(max-width:700px){.hero-real-preview .hero-preview-link{width:min(235px,56%)}.hero-real-preview .float-note{max-width:45%;padding:10px}.float-note .note-words strong{font-size:.73rem}.float-note .note-words small{font-size:.65rem;white-space:normal}.hero-real-preview .note-one{right:0;top:20%}.hero-real-preview .note-two{left:0;bottom:24%}.hero-real-preview .hero-preview-caption{bottom:7px}}
+@media(max-width:390px){.hero-real-preview .float-note{padding:7px;gap:6px}.hero-real-preview .float-note .note-symbol{width:28px;height:28px;flex-shrink:0}}
+@media(prefers-reduced-motion:reduce){.hero-real-preview .hero-preview-link{transition:none}.hero-real-preview .hero-preview-link:hover{transform:none}}
