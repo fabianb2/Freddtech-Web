@@ -73,8 +73,11 @@ SCREENSHOTS['auto'] = ['Tus vehículos', 'Registro de mantenimiento', 'Agregar u
 
 def screenshot_gallery(key):
     name = '¿Dónde Quedó?' if key == 'box' else CATALOG[key]['name']
+    total = len(SCREENSHOTS[key])
     cards = ''.join(f'<figure class="screenshot-card"><a href="{{{{ASSET}}}}assets/img/screenshots/{key}/{i}.webp" aria-label="Ampliar: {escape(label)} de {escape(name)}"><img src="{{{{ASSET}}}}assets/img/screenshots/{key}/{i}.webp" alt="{escape(name)}: {escape(label)}, presentación de teléfono en 3D" width="900" height="1600" loading="lazy" decoding="async"></a><figcaption>{escape(label)}</figcaption></figure>' for i,label in enumerate(SCREENSHOTS[key],1))
-    return f'<section class="section app-screenshots" id="capturas"><div class="container"><div class="section-head"><span class="eyebrow">Conoce la app</span><h2>Un vistazo a la app</h2><p>Conoce cada función. Selecciona una imagen para verla con más detalle.</p></div><div class="screenshot-grid">{cards}</div><p class="small muted screenshot-note">Imágenes promocionales con datos de ejemplo. La apariencia puede variar según la versión y el dispositivo.</p></div></section>'
+    return f'''<section class="section app-screenshots" id="capturas"><div class="container"><div class="app-gallery-heading"><div class="section-head"><span class="eyebrow">Conoce la app</span><h2>Explora la experiencia</h2><p>Desliza las imágenes o utiliza las flechas para descubrir cada pantalla.</p></div><div class="app-gallery-controls"><span class="app-gallery-counter" data-gallery-count aria-live="polite">01 / {total:02d}</span><button type="button" class="app-gallery-arrow" data-gallery-prev aria-label="Captura anterior">‹</button><button type="button" class="app-gallery-arrow" data-gallery-next aria-label="Captura siguiente">›</button></div></div><div class="app-gallery-track screenshot-grid" data-app-gallery tabindex="0" aria-label="Capturas de {escape(name)}">{cards}</div><p class="small muted screenshot-note">Imágenes promocionales con datos de ejemplo. Toca una imagen para ampliarla.</p></div></section>'''
+
+FEATURE_DESIGN = {'box':{'heading':"Encuentra lo que necesitas, <span class=\"text-blue\">sin perder tiempo.</span>",'subtitle':"Guarda tus objetos, recuerda sus ubicaciones y vuelve a encontrarlos cuando los necesites.",'icons':["box","search","layers","bell"]},'history':{'heading':"Tus actividades, <span class=\"text-blue\">siempre presentes.</span>",'subtitle':"Registra lo que haces, consulta cuándo fue la última vez y organiza mejor tus rutinas.",'icons':["calendar","clock","bell","check"]},'work':{'heading':"Tu jornada más clara, <span class=\"text-blue\">de principio a fin.</span>",'subtitle':"Registra horarios y tramos de trabajo con información organizada para cada día.",'icons':["clock","layers","calendar","check"]},'auto':{'heading':"Cada mantenimiento, <span class=\"text-blue\">bajo control.</span>",'subtitle':"Organiza tus vehículos, consulta su historial y mantente al tanto de las próximas revisiones.",'icons':["layers","file","bell","shield"]},'service':{'heading':"Todo tu servicio técnico, <span class=\"text-blue\">bajo control.</span>",'subtitle':"Del registro de un equipo hasta la entrega del informe, organiza lo importante desde un solo lugar.",'icons':["layers","calendar","check","file"]}}
 
 def catalog_detail(key):
     if key == 'box':
@@ -84,19 +87,15 @@ def catalog_detail(key):
     state = 'Disponible en Google Play' if key in PLAY_URLS else 'Disponible en Google Play'
     action = play_button(key) if key in PLAY_URLS else '<a class="btn btn-primary" href="mailto:freddtech26@gmail.com">Contactar al equipo</a>'
     availability = 'Consulta la disponibilidad para tu dispositivo y región en Google Play.' if key in PLAY_URLS else 'La aplicación ya pasó a producción. Consulta la disponibilidad para tu dispositivo y región en Google Play.'
-    if key == 'service':
-        feature_icons = ('layers', 'calendar', 'check', 'file')
-        features = ''.join(
-            f'<article class="feature"><div class="feature-topline"><span class="feature-illustration" aria-hidden="true">{ic(feature_icons[i-1])}</span>'
-            f'<span class="feature-number">{i:02d} / 04</span></div><h3>{title}</h3><p>{text}</p></article>'
-            for i,(title,text) in enumerate(app['features'],1)
-        )
-        section_class = 'section app-features tecniruta-features'
-        feature_header = '<div class="section-head"><span class="eyebrow">Pensada para tu trabajo</span><h2>Todo tu servicio técnico, <span class="text-blue">bajo control.</span></h2><p>Del registro de un equipo hasta la entrega del informe, organiza lo importante desde un solo lugar.</p></div>'
-    else:
-        features = ''.join(f'<article class="feature"><span class="feature-number">{i:02d}</span><h3>{title}</h3><p>{text}</p></article>' for i,(title,text) in enumerate(app['features'],1))
-        section_class = 'section app-features'
-        feature_header = '<div class="section-head"><span class="eyebrow">Pensada para ti</span><h2>Lo que puedes hacer</h2></div>'
+    design = FEATURE_DESIGN[key]
+    feature_icons = design['icons']
+    features = ''.join(
+        f'<article class="feature"><div class="feature-topline"><span class="feature-illustration" aria-hidden="true">{ic(feature_icons[i-1])}</span>'
+        f'<span class="feature-number">{i:02d} / 04</span></div><h3>{title}</h3><p>{text}</p></article>'
+        for i,(title,text) in enumerate(app['features'],1)
+    )
+    section_class = 'section app-features app-features-premium'
+    feature_header = f'<div class="section-head"><span class="eyebrow">Diseñada para simplificar</span><h2>{design["heading"]}</h2><p>{design["subtitle"]}</p></div>'
     return f'''<section class="app-detail-hero"><div class="container">{breadcrumb([('Aplicaciones','aplicaciones/'),(app['name'],'aplicaciones/'+app['slug']+'/')])}<div class="app-detail-intro"><div class="app-detail-copy">{badge(state,'green')}<h1>{app['name']}</h1><p class="app-detail-tagline">{app['quote']}</p><p class="app-detail-description">{app['desc']}</p><div class="buttons">{action}<a href="#capturas" class="btn btn-secondary">Explorar capturas {ic('arrow-right')}</a></div><p class="app-availability">{availability}</p></div><img class="app-detail-icon" src="{{{{ASSET}}}}assets/img/{app['icon']}" alt="Icono de {app['name']}" width="512" height="512"></div><nav class="app-detail-nav" aria-label="Secciones de la aplicación"><a href="#capturas">Capturas</a><a href="#funciones">Funciones</a><a href="#ayuda-app">Soporte</a></nav></div></section>''' + screenshot_gallery(key) + f'''<section class="{section_class}" id="funciones"><div class="container">{feature_header}<div class="feature-list">{features}</div></div></section><section class="app-help" id="ayuda-app"><div class="container"><div class="contact-card"><div><span class="eyebrow">Estamos para ayudarte</span><h2>¿Tienes alguna consulta?</h2><p>Indica el nombre de la app y cuéntanos cómo podemos ayudarte.</p></div><a class="btn btn-secondary" href="mailto:freddtech26@gmail.com">freddtech26@gmail.com {ic('arrow-up-right')}</a></div></div></section>'''
 
 
@@ -288,7 +287,7 @@ def render_page(slug, title, description, body, active=''):
         page_scripts = f'<script>{bootstrap}</script>'
     else:
         page_policy = normal_policy
-        page_scripts = f'<script src="{root}assets/js/site.js" defer></script>'
+        page_scripts = f'<script src="{root}assets/js/site.js?v=carousel-1" defer></script>'
     nav_entries = [('Inicio','', 'home'),('Aplicaciones','aplicaciones/','apps'),('Nosotros','nosotros/','about'),('Novedades','novedades/','news'),('Soporte','soporte/','support')]
     nav = ''.join(f'<a class="nav-link {"nav-cta" if key=="support" else ""}" href="{root}{path}" {"aria-current=\"page\"" if active == key else ""}>{name}</a>' for name,path,key in nav_entries)
     html = f'''<!doctype html><html lang="es"><head>
@@ -350,7 +349,7 @@ def main():
     import re
     html = re.sub(r'<main id="contenido">.*?</main>', '<main id="contenido"><section class="section"><div class="container content-block"><span class="eyebrow">Error 404</span><h1>Página no encontrada.</h1><p>Es posible que el enlace haya cambiado o que la dirección no exista.</p><a class="btn btn-primary" href="./">Volver al inicio</a></div></section></main>', html, flags=re.S)
     html = re.sub(r'<meta http-equiv="Content-Security-Policy" content="[^"]*">', "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'\">", html)
-    html = re.sub(r'<script>.*?</script>', '<script src="./assets/js/site.js" defer></script>', html, flags=re.S)
+    html = re.sub(r'<script>.*?</script>', '<script src="./assets/js/site.js?v=carousel-1" defer></script>', html, flags=re.S)
     html = re.sub(r'<div class="container privacy-options".*?</div>', '', html, flags=re.S)
     html = html.replace('href="./', 'href="/').replace('src="./', 'src="/')
     html = html.replace('<title>FREDDTECH — Pequeñas apps. Grandes soluciones.</title>','<title>Página no encontrada | FREDDTECH</title>').replace('<meta name="robots" content="index,follow">','<meta name="robots" content="noindex,follow">')
