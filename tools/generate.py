@@ -350,7 +350,7 @@ def add_games_sections():
                 '<img src="./assets/img/pasaporte-icon.png" width="512" height="512" alt="Icono oficial de Sopa de Letras: Pasaporte" loading="lazy"><span>Pasaporte</span></a>'
                 '<a href="./juegos/pasaporte/" aria-label="Conocer Pasaporte"><img src="./assets/img/relight/ReLight-icon-Google-Play-512.png" width="512" height="512" alt="Icono oficial de ReLight" loading="lazy"><span>ReLight</span></a></div>'
                 '</div></div></section>').replace('./', root)
-        announcement = "<article class=\"news-card\"><span class=\"kicker\">FREDDTECH JUEGOS · DESCUBRE NUESTROS JUEGOS</span><h3>Sopa de Letras: Pasaporte</h3><p>Una aventura de palabras por el mundo. Prepárate para explorar países y coleccionar sellos. El enlace directo a Google Play se incorporará cuando su ficha pública esté verificada.</p><a class=\"btn btn-secondary\" href=\"./juegos/\">Conocer nuestros juegos</a></article>".replace('./', root)
+        announcement = "<article class=\"news-card\"><span class=\"kicker\">FREDDTECH JUEGOS · DESCUBRE NUESTROS JUEGOS</span><h3>Sopa de Letras: Pasaporte</h3><p>Sopa de Letras: Pasaporte ya fue lanzado en producción en Google Play. Conoce su aventura de palabras, viajes y sellos.</p><a class=\"btn btn-secondary\" href=\"./juegos/\">Conocer nuestros juegos</a></article>".replace('./', root)
         nav_start = '<a class="nav-link " href="' + root + 'nosotros/"'
         html = html.replace(nav_start, '<a class="nav-link" href="' + root + 'juegos/">Juegos</a>' + nav_start, 1)
         html = html.replace('</nav>', '<a class="nav-link language-link" href="' + root + 'en/" lang="en" hreflang="en">EN</a></nav>', 1)
@@ -362,7 +362,7 @@ def add_games_sections():
         elif path == 'novedades/index.html':
             html = html.replace('<div class="news-list">', '<div class="news-list">' + announcement, 1)
         else:
-            html = html.replace('<div class="faq-grid">', '<div class="faq-grid">' + "<details class=\"faq-item\"><summary>¿Cómo puedo participar en la prueba de Sopa de Letras: Pasaporte?</summary><p>Sopa de Letras: Pasaporte ya fue lanzado en producción en Google Play. Consulta la disponibilidad y los requisitos por <a href=\"mailto:freddtech26@gmail.com?subject=Prueba%20cerrada%20Pasaporte\">correo de soporte</a>. El acceso depende de la autorización de Google Play y del equipo.</p></details>", 1)
+            html = html.replace('<div class="faq-grid">', '<div class="faq-grid">' + "<details class=\"faq-item\"><summary>¿Dónde puedo encontrar Sopa de Letras: Pasaporte?</summary><p>Sopa de Letras: Pasaporte ya fue lanzado en producción en Google Play. Consulta la disponibilidad y los requisitos por <a href=\"mailto:freddtech26@gmail.com?subject=Prueba%20cerrada%20Pasaporte\">correo de soporte</a>. El acceso depende de la autorización de Google Play y del equipo.</p></details>", 1)
         target.write_text(html, encoding='utf-8')
 
 if __name__=='__main__':
