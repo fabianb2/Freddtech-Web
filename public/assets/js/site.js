@@ -106,7 +106,7 @@
       const first = items[0]?.querySelector('img');
       if (first) {
         const oldPath = new URL(first.getAttribute('src'),location.href);
-        const folder = new URL('../screenshots-v2/' + data.key + '/',oldPath);
+        const folder = new URL('../../screenshots-v2/' + data.key + '/',oldPath);
         const appName = track.getAttribute('aria-label') || document.title.split('|')[0].trim();
         const probe = (number, caption) => new Promise(resolve => {
           const path = new URL(number + '.webp',folder).href;
