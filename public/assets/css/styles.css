@@ -187,3 +187,53 @@
  .apps-curated-page .product-feature-card:last-child:nth-child(odd){grid-column:auto;width:100%;justify-self:stretch}
  .apps-curated-page .product-feature-info{min-height:0}
 }
+
+/* V2: Composición editorial 2 + 3, sin una tarjeta solitaria. */
+.apps-curated-page .apps-featured-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.apps-curated-page .apps-featured-grid>.product-feature-card{grid-column:span 3}
+.apps-curated-page .apps-featured-grid>.product-feature-card:last-child:nth-child(odd){grid-column:span 2;width:100%;justify-self:stretch}
+.apps-curated-page .apps-featured-grid>.product-compact-card{grid-column:span 2}
+.apps-curated-page .apps-grid-subtitle{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 22px;margin:12px 0 -3px;padding:18px 2px 0;border-top:1px solid #e0e7f0}
+.apps-curated-page .apps-grid-subtitle p{margin:0;color:var(--muted);font-size:.85rem}
+.apps-curated-page .product-compact-card{border-radius:20px}
+.apps-curated-page .product-compact-card .product-feature-art{height:145px}
+.apps-curated-page .product-compact-card .product-feature-icon{width:75px;height:75px;left:9%;border-radius:21%}
+.apps-curated-page .product-compact-card .product-feature-shot{width:97px;height:180px;top:5px;right:10%}
+.apps-curated-page .product-compact-card .product-feature-info{padding:18px 19px 20px;min-height:216px}
+.apps-curated-page .product-compact-card .product-feature-info h3{font-size:clamp(1.09rem,1.6vw,1.35rem);line-height:1.25;margin:8px 0}
+.apps-curated-page .product-compact-card .product-feature-info p{font-size:.82rem;line-height:1.5;margin:0 0 14px}
+.apps-curated-page .product-compact-card .product-feature-actions{gap:8px}
+.apps-curated-page .product-compact-card .product-feature-actions .btn{font-size:.77rem;min-height:40px;padding:9px 11px}
+.apps-curated-page .product-compact-card .product-detail-link{font-size:.8rem}
+@media(max-width:900px) and (min-width:701px){
+ .apps-curated-page .apps-featured-grid{gap:14px}
+ .apps-curated-page .product-compact-card .product-feature-icon{left:8%;width:62px;height:62px}
+ .apps-curated-page .product-compact-card .product-feature-shot{width:80px;right:6%}
+ .apps-curated-page .product-compact-card .product-feature-info{padding:16px 14px 18px;min-height:240px}
+ .apps-curated-page .product-compact-card .product-feature-actions{align-items:stretch;flex-direction:column}
+ .apps-curated-page .product-compact-card .product-detail-link{text-align:center}
+}
+@media(max-width:700px){
+ .apps-curated-page .apps-featured-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+ .apps-curated-page .apps-featured-grid>.product-feature-card:not(.product-compact-card){grid-column:1/-1}
+ .apps-curated-page .apps-featured-grid>.product-compact-card{grid-column:span 1}
+ .apps-curated-page .apps-featured-grid>.product-compact-card:last-child:nth-child(odd){grid-column:1/-1;width:100%;max-width:100%}
+ .apps-curated-page .product-compact-card .product-feature-art{height:120px}
+ .apps-curated-page .product-compact-card .product-feature-icon{width:61px;height:61px;left:8%}
+ .apps-curated-page .product-compact-card .product-feature-shot{width:76px;height:145px;right:6%}
+ .apps-curated-page .product-compact-card .product-feature-info{padding:15px;min-height:210px}
+ .apps-curated-page .product-compact-card .product-feature-actions{flex-direction:column;align-items:stretch}
+ .apps-curated-page .product-compact-card .product-detail-link{text-align:center}
+}
+@media(max-width:480px){
+ .apps-curated-page .apps-featured-grid{grid-template-columns:1fr}
+ .apps-curated-page .apps-featured-grid>.product-compact-card{grid-column:1/-1}
+ .apps-curated-page .product-compact-card{display:grid;grid-template-columns:112px minmax(0,1fr)}
+ .apps-curated-page .product-compact-card .product-feature-art{height:100%;min-height:180px}
+ .apps-curated-page .product-compact-card .product-feature-icon{top:28%;left:50%;transform:translate(-50%,-50%);width:68px;height:68px}
+ .apps-curated-page .product-compact-card .product-feature-shot{top:53%;left:50%;right:auto;transform:translateX(-50%);width:78px;height:112px}
+ .apps-curated-page .product-compact-card .product-feature-info{min-height:0;padding:15px 14px}
+ .apps-curated-page .product-compact-card .product-feature-info h3{font-size:1.1rem}
+ .apps-curated-page .product-compact-card .product-feature-actions .btn{width:100%}
+ .apps-curated-page .product-compact-card .product-feature-info p{font-size:.8rem;margin-bottom:10px}
+}
