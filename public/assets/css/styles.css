@@ -497,3 +497,47 @@
   .app-features-premium .feature,.app-screenshots .app-gallery-arrow,.app-screenshots .app-gallery-track .screenshot-card a{transition:none}
   .app-features-premium .feature:hover,.app-screenshots .app-gallery-track .screenshot-card a:hover{transform:none}
 }
+
+/* Capturas de interfaz real: carcasa de móvil 3D homogénea, sin alterar píxeles. */
+.app-screenshots .app-gallery-track{perspective:1250px;perspective-origin:50% 40%;padding-top:22px;padding-bottom:34px}
+.app-screenshots .screenshot-card.is-real-capture{padding:7px 8px 22px;perspective:1100px;overflow:visible}
+.app-screenshots .screenshot-card.is-real-capture>a{
+  position:relative;display:block;isolation:isolate;overflow:visible;
+  width:min(100%,345px);margin-inline:auto;padding:10px;
+  border:2px solid #354354;border-radius:37px;
+  background:linear-gradient(115deg,#172437 0%,#303c4c 46%,#111b28 100%);
+  box-shadow:5px 6px 0 #0b1724,16px 21px 33px rgba(20,37,58,.24),inset 0 0 0 1px #8190a2;
+  transform:rotateY(-8deg) rotateZ(-.8deg) translateZ(0);
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+.app-screenshots .screenshot-card.is-real-capture>a::before{
+  content:"";position:absolute;z-index:2;top:12px;left:50%;transform:translateX(-50%);
+  width:27%;height:13px;border-radius:0 0 11px 11px;background:#182231;
+  box-shadow:0 1px 2px #111a26;
+  pointer-events:none;
+}
+.app-screenshots .screenshot-card.is-real-capture>a::after{
+  content:"";position:absolute;top:27%;right:-7px;width:4px;height:58px;
+  background:linear-gradient(#273446,#a3adbb 45%,#273446);
+  border-radius:0 3px 3px 0;box-shadow:1px 0 1px #10203370;
+}
+.app-screenshots .screenshot-card.is-real-capture img{
+  width:100%;height:auto;display:block;object-fit:cover;aspect-ratio:auto;
+  border-radius:27px;background:#f7f5f1;
+}
+.app-screenshots .screenshot-card.is-real-capture>a:hover{
+  transform:rotateY(-3deg) rotateZ(0deg) translateY(-5px);
+  box-shadow:3px 4px 0 #0b1724,18px 26px 38px rgba(20,37,58,.29),inset 0 0 0 1px #8190a2;
+}
+.app-screenshots .screenshot-card.is-real-capture figcaption{
+  text-align:center;font-size:.9rem;letter-spacing:.005em;padding-top:17px;
+}
+@media(max-width:650px){
+ .app-screenshots .screenshot-card.is-real-capture{padding:4px 14px 18px}
+ .app-screenshots .screenshot-card.is-real-capture>a{padding:8px;border-radius:32px}
+ .app-screenshots .screenshot-card.is-real-capture img{border-radius:24px}
+}
+@media(prefers-reduced-motion:reduce){
+ .app-screenshots .screenshot-card.is-real-capture>a{transition:none;transform:none}
+ .app-screenshots .screenshot-card.is-real-capture>a:hover{transform:none}
+}
