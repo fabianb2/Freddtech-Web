@@ -143,6 +143,10 @@
             card.querySelector('figcaption').textContent = item.caption;
             card.classList.add('is-real-capture');
           });
+          if (found.some(Boolean)) {
+            const note = section?.querySelector('.screenshot-note');
+            if (note) note.textContent = 'Capturas reales de la aplicación. Toca una imagen para verla completa.';
+          }
           update();
         });
       }
