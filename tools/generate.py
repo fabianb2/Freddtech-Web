@@ -287,7 +287,7 @@ def render_page(slug, title, description, body, active=''):
         page_scripts = f'<script>{bootstrap}</script>'
     else:
         page_policy = normal_policy
-        page_scripts = f'<script src="{root}assets/js/site.js" defer></script>'
+        page_scripts = f'<script src="{root}assets/js/site.js?v=carousel-1" defer></script>'
     nav_entries = [('Inicio','', 'home'),('Aplicaciones','aplicaciones/','apps'),('Nosotros','nosotros/','about'),('Novedades','novedades/','news'),('Soporte','soporte/','support')]
     nav = ''.join(f'<a class="nav-link {"nav-cta" if key=="support" else ""}" href="{root}{path}" {"aria-current=\"page\"" if active == key else ""}>{name}</a>' for name,path,key in nav_entries)
     html = f'''<!doctype html><html lang="es"><head>
@@ -349,7 +349,7 @@ def main():
     import re
     html = re.sub(r'<main id="contenido">.*?</main>', '<main id="contenido"><section class="section"><div class="container content-block"><span class="eyebrow">Error 404</span><h1>Página no encontrada.</h1><p>Es posible que el enlace haya cambiado o que la dirección no exista.</p><a class="btn btn-primary" href="./">Volver al inicio</a></div></section></main>', html, flags=re.S)
     html = re.sub(r'<meta http-equiv="Content-Security-Policy" content="[^"]*">', "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'\">", html)
-    html = re.sub(r'<script>.*?</script>', '<script src="./assets/js/site.js" defer></script>', html, flags=re.S)
+    html = re.sub(r'<script>.*?</script>', '<script src="./assets/js/site.js?v=carousel-1" defer></script>', html, flags=re.S)
     html = re.sub(r'<div class="container privacy-options".*?</div>', '', html, flags=re.S)
     html = html.replace('href="./', 'href="/').replace('src="./', 'src="/')
     html = html.replace('<title>FREDDTECH — Pequeñas apps. Grandes soluciones.</title>','<title>Página no encontrada | FREDDTECH</title>').replace('<meta name="robots" content="index,follow">','<meta name="robots" content="noindex,follow">')
