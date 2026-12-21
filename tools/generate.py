@@ -309,7 +309,7 @@ def render_page(slug, title, description, body, active=''):
   <meta property="og:description" content="{escape(description,quote=True)}"><meta property="og:locale" content="es_EC">
   <title>{escape(title)}</title>
   <link rel="icon" type="image/svg+xml" href="{root}assets/img/freddtech-symbol.svg?v=curva-1">
-  <link rel="stylesheet" href="{root}assets/css/styles.css">
+  <link rel="stylesheet" href="{root}assets/css/styles.css{'?v=home-compact-1' if slug == '' else ''}">
   <meta http-equiv="Content-Security-Policy" content="{page_policy}">
   {page_scripts}
 </head><body><a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -318,7 +318,7 @@ def render_page(slug, title, description, body, active=''):
     <button class="menu-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navegacion" data-menu-toggle>{ic('menu')}</button>
     <nav class="nav-links" id="navegacion" data-main-nav aria-label="Navegación principal">{nav}</nav>
   </div></header>
-  <main id="contenido"{' class="apps-curated-page"' if slug == 'aplicaciones' else ''}>{body}</main>
+  <main id="contenido"{' class="apps-curated-page"' if slug == 'aplicaciones' else (' class="home-page"' if slug == '' else '')}>{body}</main>
   {('<div class="container privacy-options" id="opciones-privacidad"><button class="btn btn-secondary" type="button" data-privacy-options hidden>Gestionar consentimiento</button><a href="./privacidad/web/">Información sobre privacidad y cookies</a></div>' if slug == '' else '')}
   <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-main">
     <a class="brand" href="{root}" aria-label="FREDDTECH, volver al inicio"><img class="brand-symbol" src="{root}assets/img/freddtech-symbol.svg?v=curva-1" width="44" height="44" alt=""><span class="brand-label">FREDD<span class="brand-highlight">TECH</span><span class="brand-caption">Pequeñas apps. Grandes soluciones.</span></span></a>
@@ -356,7 +356,7 @@ def main():
     # 404 sin redirigir automáticamente ni cargar recursos externos
     html = (ROOT/'index.html').read_text(encoding='utf-8')
     import re
-    html = re.sub(r'<main id="contenido">.*?</main>', '<main id="contenido"><section class="section"><div class="container content-block"><span class="eyebrow">Error 404</span><h1>Página no encontrada.</h1><p>Es posible que el enlace haya cambiado o que la dirección no exista.</p><a class="btn btn-primary" href="./">Volver al inicio</a></div></section></main>', html, flags=re.S)
+    html = re.sub(r'<main id="contenido"(?: class="home-page")?>.*?</main>', '<main id="contenido"><section class="section"><div class="container content-block"><span class="eyebrow">Error 404</span><h1>Página no encontrada.</h1><p>Es posible que el enlace haya cambiado o que la dirección no exista.</p><a class="btn btn-primary" href="./">Volver al inicio</a></div></section></main>', html, flags=re.S)
     html = re.sub(r'<meta http-equiv="Content-Security-Policy" content="[^"]*">', "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'\">", html)
     html = re.sub(r'<script>.*?</script>', '<script src="./assets/js/site.js?v=phone-3d-2" defer></script>', html, flags=re.S)
     html = re.sub(r'<div class="container privacy-options".*?</div>', '', html, flags=re.S)
@@ -379,14 +379,14 @@ def add_games_sections():
                 '<a class="btn games-outline" href="./juegos/pasaporte/">Conocer Pasaporte</a></div></div>'
                 '<div class="games-feature-icons"><a href="./juegos/pasaporte/" aria-label="Conocer Sopa de Letras: Pasaporte">'
                 '<img src="./assets/img/pasaporte-icon-nuevo-512.png" width="512" height="512" alt="Icono oficial de Sopa de Letras: Pasaporte" loading="lazy"><span>Pasaporte</span></a>'
-                '<a href="./juegos/pasaporte/" aria-label="Conocer Pasaporte"><img src="./assets/img/relight/ReLight-icon-generador-512.png" width="512" height="512" alt="Icono oficial de ReLight" loading="lazy"><span>ReLight</span></a></div>'
+                '<a href="./juegos/relight/" aria-label="Conocer ReLight"><img src="./assets/img/relight/ReLight-icon-generador-512.png" width="512" height="512" alt="Icono oficial de ReLight" loading="lazy"><span>ReLight</span></a></div>'
                 '</div></div></section>').replace('./', root)
         announcement = "<article class=\"news-card\"><span class=\"kicker\">FREDDTECH JUEGOS · DESCUBRE NUESTROS JUEGOS</span><h3>Sopa de Letras: Pasaporte</h3><p>Sopa de Letras: Pasaporte ya fue lanzado en producción en Google Play. Conoce su aventura de palabras, viajes y sellos.</p><a class=\"btn btn-secondary\" href=\"./juegos/\">Conocer nuestros juegos</a></article>".replace('./', root)
         nav_start = '<a class="nav-link " href="' + root + 'nosotros/"'
         html = html.replace(nav_start, '<a class="nav-link" href="' + root + 'juegos/">Juegos</a>' + nav_start, 1)
         html = html.replace('</nav>', '<a class="nav-link language-link" href="' + root + 'en/" lang="en" hreflang="en">EN</a></nav>', 1)
         if path == 'index.html':
-            html = html.replace('<div class="trust-strip">', game + '<div class="trust-strip">', 1)
+            html = html.replace('<aside class="ad-section"', game + '<aside class="ad-section"', 1)
             html = html.replace('<div class="news-list">', '<div class="news-list">' + announcement, 1)
         elif path == 'aplicaciones/index.html':
             pass  # La página de Apps ya incluye un banner compacto de Juegos.

@@ -541,3 +541,72 @@
  .app-screenshots .screenshot-card.is-real-capture>a{transition:none;transform:none}
  .app-screenshots .screenshot-card.is-real-capture>a:hover{transform:none}
 }
+
+/* Inicio compacto (ES/EN): el catálogo precede al banner de Juegos.
+   Las fichas, páginas legales y el catálogo dedicado conservan su diseño. */
+.home-page .hero{padding:34px 0 36px}
+.home-page .hero-grid{gap:clamp(20px,3vw,40px)}
+.home-page .hero h1{margin:16px 0}
+.home-page .hero-description{margin-bottom:20px;line-height:1.6}
+.home-page .hero-meta{margin-top:20px;gap:12px 16px}
+.home-page .hero-real-preview{
+  min-height:0;display:flex;flex-direction:column;gap:12px;
+  transform:none;margin:0 auto;padding:0;
+}
+.home-page .hero-real-preview .hero-preview-link{width:min(224px,62%)}
+.home-page .hero-real-preview .hero-preview-caption{
+  position:relative;inset:auto;transform:none;text-align:center;white-space:normal;
+}
+.home-page .hero-real-preview .note-one{top:12%}
+.home-page .hero-real-preview .note-two{bottom:22%}
+.home-page .trust-strip{padding:14px 0}
+.home-page .section{padding:40px 0}
+.home-page .section-head{margin-bottom:20px}
+.home-page .section-head h2{margin:9px 0 10px}
+.home-page .section-head p{margin-bottom:0}
+.home-page .app-grid{gap:16px}
+.home-page .app-card{padding:20px;gap:16px}
+.home-page .app-card .card-content h3{margin:9px 0 7px}
+.home-page .app-card .card-content p{margin-bottom:10px;line-height:1.5}
+.home-page .app-card .card-bottom{padding-top:10px;gap:8px}
+.home-page .app-card .card-content>.btn{margin-top:10px}
+.home-page .space-top-27,.home-page .space-top-25{margin-top:16px}
+.home-page .games-section{padding:0 0 28px}
+.home-page .games-panel{padding:clamp(22px,3.5vw,40px);gap:24px}
+.home-page .games-panel h2{margin:8px 0 10px}
+.home-page .games-panel p{margin-bottom:8px}
+.home-page .games-status{margin:4px 0 14px}
+.home-page .ad-section{padding-bottom:24px}
+.home-page .cta-section{padding-bottom:32px}
+.home-page .cta-panel{padding:clamp(24px,3.5vw,40px)}
+.home-page .page-hero{padding:36px 0 28px}
+.home-page .page-hero .eyebrow{margin-bottom:14px}
+.home-page .page-hero h1{margin-bottom:14px}
+.home-page .page-hero .buttons{margin-top:16px}
+@media(max-width:820px){
+  .home-page .hero{padding:28px 0 26px}
+  .home-page .hero-grid{gap:22px}
+  .home-page .hero-real-preview .hero-preview-link{width:min(190px,58%)}
+  .home-page .section{padding:32px 0}
+  .home-page .games-section{padding:0 0 24px}
+  .home-page .trust-strip{padding:12px 0}
+}
+@media(max-width:600px){
+  .home-page .hero{padding:24px 0 22px}
+  .home-page .hero-grid{gap:18px}
+  .home-page .hero h1{margin:12px 0}
+  .home-page .hero-description{margin-bottom:15px}
+  .home-page .hero-meta{margin-top:14px;gap:8px 12px}
+  .home-page .hero-real-preview{gap:8px}
+  .home-page .hero-real-preview .hero-preview-link{width:min(166px,54%)}
+  .home-page .hero-real-preview .float-note{display:none}
+  .home-page .section{padding:26px 0}
+  .home-page .section-head{margin-bottom:16px}
+  .home-page .app-card{padding:16px;gap:12px}
+  .home-page .app-grid{gap:12px}
+  .home-page .games-section{padding:0 0 22px}
+  .home-page .games-panel{padding:22px;gap:16px}
+  .home-page .games-feature-icons{margin-top:0}
+  .home-page .cta-section{padding-bottom:26px}
+  .home-page .page-hero{padding:24px 0 20px}
+}
