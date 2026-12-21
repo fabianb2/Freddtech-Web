@@ -67,15 +67,24 @@ def catalog_visual(key, style='app-visual', caption=True):
     return f'<div class="{cls}"><div class="app-symbol official-app-symbol"><img src="{{{{ASSET}}}}assets/img/{app["icon"]}" width="512" height="512" alt="Icono de {app["name"]}"></div></div>'
 
 
-SCREENSHOTS = {'box': ['Tus objetos guardados', 'Guardar un objeto', 'Ajustes de la app', 'Recordatorios'], 'history': ['Registrar actividades', 'Categorías', 'Historial', 'Respaldo'], 'work': ['Tu jornada', 'Calendario de registros', 'Reportes', 'Respaldo'], 'service': ['Agenda de trabajo', 'Clientes', 'Servicios', 'Respaldos']}
-
-SCREENSHOTS['auto'] = ['Tus vehículos', 'Registro de mantenimiento', 'Agregar un vehículo']
+SCREENSHOTS = {
+    'box': ['Inicio', 'Guardar un objeto', 'Filtros', 'Ajustes'],
+    'work': ['Hoy', 'Registros', 'Calendario', 'Ajustes', 'Registro diario'],
+    'history': ['Inicio', 'Historial', 'Actividades', 'Registrar actividad'],
+    'service': ['Jornada', 'Nuevo servicio', 'Servicios', 'Clientes', 'Nuevo cliente', 'Perfil técnico', 'Configuración'],
+    'auto': ['Inicio', 'Agregar vehículo', 'Tipos de vehículo', 'Ficha del vehículo', 'Registrar mantenimiento'],
+}
 
 def screenshot_gallery(key):
     name = '¿Dónde Quedó?' if key == 'box' else CATALOG[key]['name']
     total = len(SCREENSHOTS[key])
-    cards = ''.join(f'<figure class="screenshot-card"><a href="{{{{ASSET}}}}assets/img/screenshots/{key}/{i}.webp" aria-label="Ampliar: {escape(label)} de {escape(name)}"><img src="{{{{ASSET}}}}assets/img/screenshots/{key}/{i}.webp" alt="{escape(name)}: {escape(label)}, presentación de teléfono en 3D" width="900" height="1600" loading="lazy" decoding="async"></a><figcaption>{escape(label)}</figcaption></figure>' for i,label in enumerate(SCREENSHOTS[key],1))
-    return f'''<section class="section app-screenshots" id="capturas"><div class="container"><div class="app-gallery-heading"><div class="section-head"><span class="eyebrow">Conoce la app</span><h2>Explora la experiencia</h2><p>Desliza las imágenes o utiliza las flechas para descubrir cada pantalla.</p></div><div class="app-gallery-controls"><span class="app-gallery-counter" data-gallery-count aria-live="polite">01 / {total:02d}</span><button type="button" class="app-gallery-arrow" data-gallery-prev aria-label="Captura anterior">‹</button><button type="button" class="app-gallery-arrow" data-gallery-next aria-label="Captura siguiente">›</button></div></div><div class="app-gallery-track screenshot-grid" data-app-gallery tabindex="0" aria-label="Capturas de {escape(name)}">{cards}</div><p class="small muted screenshot-note">Imágenes promocionales con datos de ejemplo. Toca una imagen para ampliarla.</p></div></section>'''
+    cards = ''.join(
+        f'<figure class="screenshot-card is-real-capture"><a href="{{{{ASSET}}}}assets/img/screenshots-v2/{key}/{i}.webp" aria-label="Ampliar: {escape(label)} de {escape(name)}">'
+        f'<img src="{{{{ASSET}}}}assets/img/screenshots-v2/{key}/{i}.webp" alt="{escape(name)}: {escape(label)}" width="709" height="1434" loading="lazy" decoding="async"></a>'
+        f'<figcaption>{escape(label)}</figcaption></figure>'
+        for i, label in enumerate(SCREENSHOTS[key], 1)
+    )
+    return f'''<section class="section app-screenshots" id="capturas"><div class="container"><div class="app-gallery-heading"><div class="section-head"><span class="eyebrow">Conoce la app</span><h2>Explora la experiencia</h2><p>Desliza las imágenes o utiliza las flechas para descubrir cada pantalla.</p></div><div class="app-gallery-controls"><span class="app-gallery-counter" data-gallery-count aria-live="polite">01 / {total:02d}</span><button type="button" class="app-gallery-arrow" data-gallery-prev aria-label="Captura anterior">‹</button><button type="button" class="app-gallery-arrow" data-gallery-next aria-label="Captura siguiente">›</button></div></div><div class="app-gallery-track screenshot-grid" data-app-gallery tabindex="0" aria-label="Capturas de {escape(name)}">{cards}</div><p class="small muted screenshot-note">Capturas reales de la aplicación. Toca una imagen para verla en tamaño completo.</p></div></section>'''
 
 FEATURE_DESIGN = {'box':{'heading':"Encuentra lo que necesitas, <span class=\"text-blue\">sin perder tiempo.</span>",'subtitle':"Guarda tus objetos, recuerda sus ubicaciones y vuelve a encontrarlos cuando los necesites.",'icons':["box","search","layers","bell"]},'history':{'heading':"Tus actividades, <span class=\"text-blue\">siempre presentes.</span>",'subtitle':"Registra lo que haces, consulta cuándo fue la última vez y organiza mejor tus rutinas.",'icons':["calendar","clock","bell","check"]},'work':{'heading':"Tu jornada más clara, <span class=\"text-blue\">de principio a fin.</span>",'subtitle':"Registra horarios y tramos de trabajo con información organizada para cada día.",'icons':["clock","layers","calendar","check"]},'auto':{'heading':"Cada mantenimiento, <span class=\"text-blue\">bajo control.</span>",'subtitle':"Organiza tus vehículos, consulta su historial y mantente al tanto de las próximas revisiones.",'icons':["layers","file","bell","shield"]},'service':{'heading':"Todo tu servicio técnico, <span class=\"text-blue\">bajo control.</span>",'subtitle':"Del registro de un equipo hasta la entrega del informe, organiza lo importante desde un solo lugar.",'icons':["layers","calendar","check","file"]}}
 
