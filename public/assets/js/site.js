@@ -101,7 +101,7 @@
     window.addEventListener('resize',update,{passive:true});
 
     // Use genuine, cropped app screenshots if uploaded; never replace with a broken image.
-    if (data) {
+    if (data && !track.querySelector('.is-real-capture')) {
       const items = cards();
       const first = items[0]?.querySelector('img');
       if (first) {
