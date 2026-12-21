@@ -392,3 +392,21 @@ p {color:var(--sub)}
   .games-swipe-hint{margin-bottom:13px;line-height:1.4}
 }
 @media(prefers-reduced-motion:reduce){.game-quick-nav button{transition:none}}
+
+/* Portada del universo FREDDTECH JUEGOS: tres identidades sin sustituir logos oficiales. */
+.showcase-alchemy{
+  position:absolute;z-index:4;width:min(32%,152px);left:32%;bottom:14%;
+  transform:rotate(-5deg);border:5px solid #b28ad0;border-radius:25px;
+  background:#271d42;box-shadow:0 20px 35px #050d1c99;
+}
+.showcase-alchemy img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:19px}
+.showcase-alchemy .showcase-label{background:#e8c6ff;color:#43275c;right:-14px;bottom:-12px}
+.showcase-relight .showcase-relight-logo{object-fit:contain}
+@media(max-width:760px){
+ .showcase-alchemy{width:29%;left:35%;bottom:8%;border-width:4px;border-radius:18px}
+ .showcase-alchemy img{border-radius:14px}
+ .showcase-alchemy .showcase-label{font-size:.55rem;padding:4px 7px;bottom:-10px}
+}
+@media(max-width:420px){
+ .showcase-alchemy{width:28%;left:34%;bottom:10%}
+}
